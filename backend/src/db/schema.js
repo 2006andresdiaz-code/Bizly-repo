@@ -26,10 +26,26 @@ const rolesRelations = relations(roles, ({ many }) => ({
 }));
 
 // ==========================================
+// 1B. EMPRESAS / NEGOCIOS (MULTITENANT)
+// ==========================================
+const empresas = mysqlTable('empresas', {
+  id: int('id').autoincrement().primaryKey(),
+  nombre: varchar('nombre', { length: 100 }).notNull().default('Mi Negocio'),
+  nit: varchar('nit', { length: 20 }),
+  tipoNegocio: varchar('tipo_negocio', { length: 100 }).default('general'),
+  telefono: varchar('telefono', { length: 20 }),
+  email: varchar('email', { length: 150 }),
+  direccion: varchar('direccion', { length: 255 }),
+  createdAt: datetime('created_at', { mode: 'string' }).notNull().default(sql`CURRENT_TIMESTAMP`),
+  updatedAt: datetime('updated_at', { mode: 'string' }),
+});
+
+// ==========================================
 // 2. USUARIOS
 // ==========================================
 const usuarios = mysqlTable('usuarios', {
   id: int('id').autoincrement().primaryKey(),
+  idEmpresa: int('id_empresa'),
   idRol: int('id_rol').notNull().references(() => roles.id),
   nombre: varchar('nombre', { length: 100 }).notNull(),
   apellido: varchar('apellido', { length: 100 }).notNull(),
@@ -43,7 +59,7 @@ const usuarios = mysqlTable('usuarios', {
   tokenExpiracion: datetime('token_expiracion', { mode: 'string' }),
   createdAt: datetime('created_at', { mode: 'string' }).notNull().default(sql`CURRENT_TIMESTAMP`),
   updatedAt: datetime('updated_at', { mode: 'string' }),
-  tipoNegocio: varchar('tipo_negocio', { length: 50 }).default('general'),
+  tipoNegocio: varchar('tipo_negocio', { length: 100 }).default('general'),
 });
 
 const usuariosRelations = relations(usuarios, ({ one, many }) => ({
@@ -77,6 +93,7 @@ const categoriasRelations = relations(categorias, ({ many }) => ({
 // ==========================================
 const proveedores = mysqlTable('proveedores', {
   id: int('id').autoincrement().primaryKey(),
+  idEmpresa: int('id_empresa'),
   nombre: varchar('nombre', { length: 150 }).notNull(),
   contacto: varchar('contacto', { length: 100 }),
   telefono: varchar('telefono', { length: 20 }),
@@ -89,6 +106,7 @@ const proveedores = mysqlTable('proveedores', {
 
 const proveedoresRelations = relations(proveedores, ({ many }) => ({
   productos: many(productos),
+  compras: many(compras),
 }));
 
 // ==========================================
@@ -109,6 +127,7 @@ const clientes = mysqlTable('clientes', {
 
 const clientesRelations = relations(clientes, ({ many }) => ({
   ventas: many(ventas),
+  abonosCredito: many(abonosCredito),
 }));
 
 // ==========================================
@@ -117,14 +136,17 @@ const clientesRelations = relations(clientes, ({ many }) => ({
 const productos = mysqlTable('productos', {
   id: int('id').autoincrement().primaryKey(),
   idCategoria: int('id_categoria').references(() => categorias.id),
+  categoriaPersonalizada: varchar('categoria_personalizada', { length: 100 }),
   idProveedor: int('id_proveedor').references(() => proveedores.id),
   codigo: varchar('codigo', { length: 50 }).notNull(),
   nombre: varchar('nombre', { length: 150 }).notNull(),
+  tipoItem: varchar('tipo_item', { length: 80 }).notNull().default('producto'),
   descripcion: text('descripcion'),
   precioCompra: decimal('precio_compra', { precision: 12, scale: 2 }).default('0.00'),
   precioVenta: decimal('precio_venta', { precision: 12, scale: 2 }).notNull(),
   stockActual: int('stock_actual').notNull().default(0),
   stockMinimo: int('stock_minimo').default(0),
+  manejaStock: tinyint('maneja_stock').notNull().default(1),
   unidadMedida: varchar('unidad_medida', { length: 50 }),
   numeroSerie: varchar('numero_serie', { length: 100 }),
   tipoControl: varchar('tipo_control', { length: 50 }),
@@ -151,10 +173,11 @@ const productosRelations = relations(productos, ({ one, many }) => ({
   devoluciones: many(devoluciones),
   lotes: many(lotes),
   movimientosInventario: many(movimientosInventario),
+  compras: many(compras),
 }));
 
 // ==========================================
-// 7. VENTAS
+// 7. VENTAS (con soporte de Crédito / Fiado)
 // ==========================================
 const ventas = mysqlTable('ventas', {
   id: int('id').autoincrement().primaryKey(),
@@ -166,7 +189,10 @@ const ventas = mysqlTable('ventas', {
   descuento: decimal('descuento', { precision: 12, scale: 2 }).notNull().default('0.00'),
   impuesto: decimal('impuesto', { precision: 12, scale: 2 }).notNull().default('0.00'),
   total: decimal('total', { precision: 12, scale: 2 }).notNull().default('0.00'),
-  metodoPago: mysqlEnum('metodo_pago', ['efectivo', 'tarjeta', 'transferencia', 'nequi', 'daviplata']).notNull().default('efectivo'),
+  metodoPago: mysqlEnum('metodo_pago', ['efectivo', 'tarjeta', 'transferencia', 'nequi', 'daviplata', 'credito']).notNull().default('efectivo'),
+  esCredito: tinyint('es_credito').notNull().default(0),
+  montoPagado: decimal('monto_pagado', { precision: 12, scale: 2 }).notNull().default('0.00'),
+  saldoPendiente: decimal('saldo_pendiente', { precision: 12, scale: 2 }).notNull().default('0.00'),
   observaciones: text('observaciones'),
   anuladaPor: int('anulada_por').references(() => usuarios.id),
   motivoAnulacion: varchar('motivo_anulacion', { length: 255 }),
@@ -189,6 +215,7 @@ const ventasRelations = relations(ventas, ({ one, many }) => ({
   }),
   detalles: many(detalleVentas),
   devoluciones: many(devoluciones),
+  abonosCredito: many(abonosCredito),
 }));
 
 // ==========================================
@@ -317,9 +344,61 @@ const auditoriaRelations = relations(auditoria, ({ one }) => ({
   }),
 }));
 
+// ==========================================
+// 13. COMPRAS / ENTRADAS DE MERCANCÍA
+// ==========================================
+const compras = mysqlTable('compras', {
+  id: int('id').autoincrement().primaryKey(),
+  idEmpresa: int('id_empresa'),
+  idProveedor: int('id_proveedor').notNull().references(() => proveedores.id),
+  idProducto: int('id_producto').notNull().references(() => productos.id),
+  cantidad: int('cantidad').notNull(),
+  costoUnitario: decimal('costo_unitario', { precision: 12, scale: 2 }).notNull().default('0.00'),
+  total: decimal('total', { precision: 12, scale: 2 }).notNull().default('0.00'),
+  fecha: datetime('fecha', { mode: 'string' }).notNull().default(sql`CURRENT_TIMESTAMP`),
+  observaciones: text('observaciones'),
+});
+
+const comprasRelations = relations(compras, ({ one }) => ({
+  proveedor: one(proveedores, {
+    fields: [compras.idProveedor],
+    references: [proveedores.id],
+  }),
+  producto: one(productos, {
+    fields: [compras.idProducto],
+    references: [productos.id],
+  }),
+}));
+
+// ==========================================
+// 14. ABONOS_CREDITO (CUENTAS POR COBRAR / FIADOS)
+// ==========================================
+const abonosCredito = mysqlTable('abonos_credito', {
+  id: int('id').autoincrement().primaryKey(),
+  idEmpresa: int('id_empresa'),
+  idVenta: int('id_venta').notNull().references(() => ventas.id),
+  idCliente: int('id_cliente').notNull().references(() => clientes.id),
+  monto: decimal('monto', { precision: 12, scale: 2 }).notNull(),
+  metodoPago: varchar('metodo_pago', { length: 50 }).notNull().default('efectivo'),
+  fecha: datetime('fecha', { mode: 'string' }).notNull().default(sql`CURRENT_TIMESTAMP`),
+  observaciones: text('observaciones'),
+});
+
+const abonosCreditoRelations = relations(abonosCredito, ({ one }) => ({
+  venta: one(ventas, {
+    fields: [abonosCredito.idVenta],
+    references: [ventas.id],
+  }),
+  cliente: one(clientes, {
+    fields: [abonosCredito.idCliente],
+    references: [clientes.id],
+  }),
+}));
+
 module.exports = {
   roles,
   rolesRelations,
+  empresas,
   usuarios,
   usuariosRelations,
   categorias,
@@ -342,4 +421,8 @@ module.exports = {
   movimientosInventarioRelations,
   auditoria,
   auditoriaRelations,
+  compras,
+  comprasRelations,
+  abonosCredito,
+  abonosCreditoRelations,
 };

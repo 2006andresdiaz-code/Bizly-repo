@@ -1,0 +1,418 @@
+/* src/index.css */
+
+/* ==========================================================================
+   PALETA OFICIAL DE BIZLY — TEMA CLARO (:root) Y MODO OSCURO ([data-theme="dark"])
+   Azul petróleo oscuro (#1a1a2e / #175d7e) + Verde esmeralda (#4bd152 / #5cdb6d / #81C784)
+   ========================================================================== */
+:root {
+  color-scheme: light;
+  --accent-color: #4bd152;
+  --accent-color-rgb: 75, 209, 82;
+  --accent-color-soft: rgba(75, 209, 82, 0.16);
+  --accent-color-border: rgba(75, 209, 82, 0.38);
+  --accent-color-glow: rgba(75, 209, 82, 0.28);
+  --accent-color-tint: rgba(75, 209, 82, 0.08);
+
+  --bizly-primary-dark: #1a1a2e;
+  --bizly-primary-dark-soft: #23233d;
+  --bizly-petrol: #175d7e;
+  --bizly-emerald: var(--accent-color);
+  --bizly-emerald-bright: var(--accent-color);
+  --bizly-accent-green: var(--accent-color);
+  --bizly-accent-green-soft: var(--accent-color-soft);
+  --bizly-accent-blue: #64B5F6;
+  --bizly-link-blue: #2563eb;
+  --bizly-link-blue-soft: #eef2ff;
+  --bizly-bg-app: #f4f7f6;
+  --bizly-bg-subtle: #f1f5f9;
+  --bizly-surface: #ffffff;
+  --bizly-surface-elevated: #ffffff;
+  --bizly-input-bg: #ffffff;
+  --bizly-glass-bg: rgba(255, 255, 255, 0.88);
+  --bizly-header-glass: rgba(244, 247, 246, 0.86);
+  --bizly-border: #e2e8f0;
+  --bizly-border-strong: #cbd5e1;
+  --bizly-text-strong: #0f172a;
+  --bizly-text-heading: #1e293b;
+  --bizly-text-body: #475569;
+  --bizly-text-muted: #64748b;
+  --bizly-text-on-dark: #ffffff;
+  --bizly-text-on-dark-muted: #a0aec0;
+  --bizly-success: #16a34a;
+  --bizly-success-soft: #f0fdf4;
+  --bizly-danger: #dc2626;
+  --bizly-danger-light: #ef4444;
+  --bizly-danger-soft: #fef2f2;
+  --bizly-danger-border: #fecaca;
+  --bizly-warning-bg: #fff3cd;
+  --bizly-warning-text: #856404;
+  --bizly-warning-border: #ffeeba;
+  --bizly-shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.05);
+  --bizly-shadow-md: 0 12px 28px rgba(26, 26, 46, 0.1);
+
+  /* Variables adaptables del Sidebar (Modo Claro) */
+  --sidebar-bg: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  --sidebar-border: #e2e8f0;
+  --sidebar-divider: #e2e8f0;
+  --sidebar-text: #0f172a;
+  --sidebar-text-muted: #64748b;
+  --sidebar-hover-bg: #f1f5f9;
+  --sidebar-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+  --sidebar-tooltip-bg: #1a1a2e;
+  --sidebar-tooltip-text: #ffffff;
+  --sidebar-action-bg: #f8fafc;
+  --sidebar-action-border: #e2e8f0;
+
+  /* Alias semánticos globales */
+  --bg-main: var(--bizly-bg-app);
+  --bg-app: var(--bizly-bg-app);
+  --bg-surface: var(--bizly-surface);
+  --bg-subtle: var(--bizly-bg-subtle);
+  --input-bg: var(--bizly-input-bg);
+  --text-primary: var(--bizly-text-strong);
+  --text-secondary: var(--bizly-text-muted);
+  --border-color: var(--bizly-border);
+  --border-strong: var(--bizly-border-strong);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bizly-primary-dark: #11192c;
+  --bizly-primary-dark-soft: #18273e;
+  --bizly-petrol: #1f7a9f;
+  --bizly-emerald: var(--accent-color);
+  --bizly-emerald-bright: var(--accent-color);
+  --bizly-accent-green: var(--accent-color);
+  --bizly-accent-green-soft: var(--accent-color-soft);
+  --bizly-accent-blue: #64B5F6;
+  --bizly-link-blue: #60a5fa;
+  --bizly-link-blue-soft: rgba(96, 165, 250, 0.16);
+  --bizly-bg-app: #0b1220;
+  --bizly-bg-subtle: #162235;
+  --bizly-surface: #111b2c;
+  --bizly-surface-elevated: #162338;
+  --bizly-input-bg: #0f172a;
+  --bizly-glass-bg: rgba(17, 27, 44, 0.9);
+  --bizly-header-glass: rgba(11, 18, 32, 0.88);
+  --bizly-border: #23324a;
+  --bizly-border-strong: #334868;
+  --bizly-text-strong: #f8fafc;
+  --bizly-text-heading: #f1f5f9;
+  --bizly-text-body: #cbd5e1;
+  --bizly-text-muted: #94a3b8;
+  --bizly-text-on-dark: #f8fafc;
+  --bizly-text-on-dark-muted: #94a3b8;
+  --bizly-success: #4ade80;
+  --bizly-success-soft: rgba(74, 222, 128, 0.14);
+  --bizly-danger: #f87171;
+  --bizly-danger-light: #ef4444;
+  --bizly-danger-soft: rgba(239, 68, 68, 0.15);
+  --bizly-danger-border: rgba(248, 113, 113, 0.35);
+  --bizly-warning-bg: rgba(245, 158, 11, 0.16);
+  --bizly-warning-text: #fcd34d;
+  --bizly-warning-border: rgba(245, 158, 11, 0.35);
+  --bizly-shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.28);
+  --bizly-shadow-md: 0 14px 32px rgba(0, 0, 0, 0.42);
+
+  /* Variables adaptables del Sidebar (Modo Oscuro) */
+  --sidebar-bg: linear-gradient(180deg, #111b2c 0%, #0d1626 100%);
+  --sidebar-border: #23324a;
+  --sidebar-divider: rgba(255, 255, 255, 0.08);
+  --sidebar-text: #f8fafc;
+  --sidebar-text-muted: #94a3b8;
+  --sidebar-hover-bg: rgba(255, 255, 255, 0.09);
+  --sidebar-shadow: 0 14px 34px rgba(0, 0, 0, 0.42);
+  --sidebar-tooltip-bg: #162338;
+  --sidebar-tooltip-text: #f8fafc;
+  --sidebar-action-bg: rgba(255, 255, 255, 0.07);
+  --sidebar-action-border: rgba(255, 255, 255, 0.14);
+
+  /* Alias semánticos globales */
+  --bg-main: var(--bizly-bg-app);
+  --bg-app: var(--bizly-bg-app);
+  --bg-surface: var(--bizly-surface);
+  --bg-subtle: var(--bizly-bg-subtle);
+  --input-bg: var(--bizly-input-bg);
+  --text-primary: var(--bizly-text-strong);
+  --text-secondary: var(--bizly-text-muted);
+  --border-color: var(--bizly-border);
+  --border-strong: var(--bizly-border-strong);
+}
+
+/* TEMA PERSONALIZADO: Estudio dinámico teñido sutilmente con --accent-color */
+[data-theme="custom"] {
+  color-scheme: dark;
+  --bizly-primary-dark: #101928;
+  --bizly-primary-dark-soft: #17263d;
+  --bizly-petrol: var(--accent-color);
+  --bizly-emerald: var(--accent-color);
+  --bizly-emerald-bright: var(--accent-color);
+  --bizly-accent-green: var(--accent-color);
+  --bizly-accent-green-soft: var(--accent-color-soft);
+  --bizly-accent-blue: var(--accent-color);
+  --bizly-link-blue: var(--accent-color);
+  --bizly-link-blue-soft: var(--accent-color-soft);
+  --bizly-bg-app: #0c1420;
+  --bizly-bg-subtle: #152233;
+  --bizly-surface: #111d2d;
+  --bizly-surface-elevated: #17273c;
+  --bizly-input-bg: #0d1726;
+  --bizly-glass-bg: rgba(17, 29, 45, 0.9);
+  --bizly-header-glass: rgba(12, 20, 32, 0.9);
+  --bizly-border: #24364e;
+  --bizly-border-strong: var(--accent-color-border);
+  --bizly-text-strong: #f8fafc;
+  --bizly-text-heading: #f1f5f9;
+  --bizly-text-body: #cbd5e1;
+  --bizly-text-muted: #94a3b8;
+  --bizly-text-on-dark: #f8fafc;
+  --bizly-text-on-dark-muted: #94a3b8;
+  --bizly-success: #4ade80;
+  --bizly-success-soft: rgba(74, 222, 128, 0.14);
+  --bizly-danger: #f87171;
+  --bizly-danger-light: #ef4444;
+  --bizly-danger-soft: rgba(239, 68, 68, 0.15);
+  --bizly-danger-border: rgba(248, 113, 113, 0.35);
+  --bizly-warning-bg: rgba(245, 158, 11, 0.16);
+  --bizly-warning-text: #fcd34d;
+  --bizly-warning-border: rgba(245, 158, 11, 0.35);
+  --bizly-shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.3);
+  --bizly-shadow-md: 0 14px 34px rgba(0, 0, 0, 0.44);
+
+  /* Sidebar dinámico que refleja el color de acento elegido */
+  --sidebar-bg: linear-gradient(180deg, rgba(var(--accent-color-rgb), 0.18) 0%, #101a2a 55%, #0c1420 100%);
+  --sidebar-border: var(--accent-color-border);
+  --sidebar-divider: rgba(var(--accent-color-rgb), 0.22);
+  --sidebar-text: #f8fafc;
+  --sidebar-text-muted: #a6b7ce;
+  --sidebar-hover-bg: var(--accent-color-soft);
+  --sidebar-shadow: 0 14px 36px rgba(0, 0, 0, 0.45), 0 0 0 1px var(--accent-color-border);
+  --sidebar-tooltip-bg: #152336;
+  --sidebar-tooltip-text: #f8fafc;
+  --sidebar-action-bg: var(--accent-color-soft);
+  --sidebar-action-border: var(--accent-color-border);
+
+  /* Alias semánticos globales */
+  --bg-main: var(--bizly-bg-app);
+  --bg-app: var(--bizly-bg-app);
+  --bg-surface: var(--bizly-surface);
+  --bg-subtle: var(--bizly-bg-subtle);
+  --input-bg: var(--bizly-input-bg);
+  --text-primary: var(--bizly-text-strong);
+  --text-secondary: var(--bizly-text-muted);
+  --border-color: var(--bizly-border);
+  --border-strong: var(--bizly-border-strong);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  min-height: 100vh;
+  background-color: var(--bizly-bg-app);
+  color: var(--bizly-text-strong);
+  overflow-x: hidden;
+  transition: background-color 0.22s ease, color 0.22s ease;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* Desactiva transiciones temporalmente al alternar claro/oscuro para evitar desfases */
+.no-theme-transition,
+.no-theme-transition *,
+.no-theme-transition *::before,
+.no-theme-transition *::after {
+  transition: none !important;
+}
+
+/* Botón base del toggle Sol / Luna */
+.bizly-theme-toggle {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  border: 1px solid var(--bizly-border);
+  background-color: var(--bizly-surface);
+  color: var(--bizly-text-heading);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.bizly-theme-toggle:hover {
+  border-color: var(--accent-color);
+  color: var(--accent-color);
+  transform: translateY(-1px);
+}
+
+.bizly-theme-toggle svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+
+/* Botón secundario unificado en toda la aplicación (Importar CSV, Ver desactivados, Actualizar, Cancelar) */
+.btn-secondary {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  box-shadow: var(--bizly-shadow-sm);
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background-color: var(--bg-subtle);
+  border-color: var(--accent-color);
+  color: var(--text-primary);
+  transform: translateY(-1px);
+}
+
+.btn-secondary:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn-secondary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Ajuste uniforme de paneles con estilos inline claros heredados en vistas internas bajo Modo Oscuro / Personalizado */
+[data-theme="dark"] .main-content input,
+[data-theme="dark"] .main-content select,
+[data-theme="dark"] .main-content textarea,
+[data-theme="custom"] .main-content input,
+[data-theme="custom"] .main-content select,
+[data-theme="custom"] .main-content textarea {
+  background-color: var(--bizly-input-bg);
+  color: var(--bizly-text-strong);
+  border-color: var(--bizly-border-strong);
+}
+
+[data-theme="dark"] .main-content table thead,
+[data-theme="custom"] .main-content table thead {
+  background-color: var(--bizly-surface) !important;
+}
+
+[data-theme="dark"] .config-panel,
+[data-theme="dark"] .modal-content,
+[data-theme="dark"] .cart-panel,
+[data-theme="dark"] .table-panel,
+[data-theme="custom"] .config-panel,
+[data-theme="custom"] .modal-content,
+[data-theme="custom"] .cart-panel,
+[data-theme="custom"] .table-panel {
+  background-color: var(--bizly-surface) !important;
+  border-color: var(--bizly-border) !important;
+  color: var(--bizly-text-body);
+}
+
+/* --- CONTENEDOR CENTRADO COMPARTIDO PARA MONITORES ANCHOS --- */
+.bizly-page-container {
+  max-width: 1360px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* --- ESTADO VACÍO PROFESIONAL Y COHERENTE (CLARO / OSCURO / PERSONALIZADO) --- */
+.bizly-empty-state {
+  width: 100%;
+  padding: 46px 24px;
+  border-radius: 16px;
+  border: 1.5px dashed var(--border-strong);
+  background-color: var(--bg-surface);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 12px;
+  box-shadow: var(--bizly-shadow-sm);
+}
+
+.bizly-empty-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background-color: var(--accent-color-soft);
+  border: 1px solid var(--accent-color-border);
+  color: var(--accent-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4px;
+}
+
+.bizly-empty-icon svg {
+  width: 26px;
+  height: 26px;
+}
+
+.bizly-empty-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.bizly-empty-desc {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--text-secondary);
+  max-width: 440px;
+  line-height: 1.5;
+}
+
+.bizly-empty-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+
+.bizly-empty-btn-primary {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 9px;
+  border: none;
+  background-color: var(--accent-color);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 16px var(--accent-color-glow);
+  transition: filter 0.18s ease, transform 0.18s ease;
+}
+
+.bizly-empty-btn-primary:hover {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+}

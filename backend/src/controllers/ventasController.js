@@ -1,35 +1,90 @@
 // src/controllers/ventasController.js
 const { db } = require('../db');
-const { ventas, detalleVentas, productos, devoluciones } = require('../db/schema');
-const { eq, or, desc, sql } = require('drizzle-orm');
+const { ventas, detalleVentas, productos, devoluciones, abonosCredito } = require('../db/schema');
+const { eq, and, or, desc, sql } = require('drizzle-orm');
 
-// --- 1. FUNCIÓN PARA CREAR VENTAS (Transacción Atómica en Drizzle) ---
+// --- 1. FUNCIÓN PARA CREAR VENTAS (Transacción Atómica en Drizzle + Soporte Crédito/Fiado) ---
 exports.crearVenta = async (req, res) => {
   try {
-    const { id_cliente, id_usuario, total, metodo_pago, carrito } = req.body;
+    const {
+      id_cliente,
+      id_usuario,
+      total,
+      metodo_pago,
+      carrito,
+      es_credito = false,
+      abono_inicial = 0,
+    } = req.body;
 
     if (!id_usuario || !total || !carrito || carrito.length === 0) {
       return res.status(400).json({ error: 'Faltan campos obligatorios o el carrito está vacío' });
     }
 
+    const metodoNormalizado = String(metodo_pago || 'efectivo').toLowerCase();
+    const esVentaCredito =
+      Boolean(es_credito) ||
+      metodoNormalizado === 'credito' ||
+      metodoNormalizado.includes('crédito') ||
+      metodoNormalizado.includes('fiado');
+
+    if (esVentaCredito && !id_cliente) {
+      return res.status(400).json({
+        error: 'Para registrar una venta a Crédito / Fiado debes seleccionar un cliente.',
+      });
+    }
+
+    const totalNum = Number(total);
+    const abonoNum = esVentaCredito ? Math.max(Number(abono_inicial) || 0, 0) : totalNum;
+
+    if (esVentaCredito && abonoNum > totalNum) {
+      return res.status(400).json({
+        error: 'El abono inicial no puede ser mayor al total de la venta.',
+      });
+    }
+
+    const montoPagadoFinal = esVentaCredito ? Math.min(abonoNum, totalNum) : totalNum;
+    const saldoPendienteFinal = esVentaCredito ? Math.max(totalNum - montoPagadoFinal, 0) : 0;
+
     const numero_factura = `FAC-${Date.now().toString().slice(-8)}`;
+    const tenantId = req.usuario?.id_empresa
+      ? Number(req.usuario.id_empresa)
+      : Number(req.usuario?.id || id_usuario) || null;
 
     const resultado = await db.transaction(async (tx) => {
-      const metodoValido = (metodo_pago && ['efectivo', 'tarjeta', 'transferencia', 'nequi', 'daviplata'].includes(String(metodo_pago).toLowerCase()))
-        ? String(metodo_pago).toLowerCase()
-        : 'efectivo';
+      let metodoValido = 'efectivo';
+      if (esVentaCredito) {
+        metodoValido = 'credito';
+      } else if (['efectivo', 'tarjeta', 'transferencia', 'nequi', 'daviplata'].includes(metodoNormalizado)) {
+        metodoValido = metodoNormalizado;
+      } else if (metodoNormalizado.includes('nequi') || metodoNormalizado.includes('daviplata') || metodoNormalizado.includes('transf')) {
+        metodoValido = 'transferencia';
+      }
 
       const [ventaResult] = await tx.insert(ventas).values({
         numeroFactura: numero_factura,
         idCliente: id_cliente ? Number(id_cliente) : null,
         idVendedor: Number(id_usuario),
-        subtotal: String(total),
-        total: String(total),
+        subtotal: totalNum.toFixed(2),
+        total: totalNum.toFixed(2),
         metodoPago: metodoValido,
+        esCredito: esVentaCredito ? 1 : 0,
+        montoPagado: montoPagadoFinal.toFixed(2),
+        saldoPendiente: saldoPendienteFinal.toFixed(2),
         estado: 'completada',
       });
 
       const id_venta = ventaResult.insertId;
+
+      if (esVentaCredito && montoPagadoFinal > 0 && id_cliente) {
+        await tx.insert(abonosCredito).values({
+          idEmpresa: tenantId,
+          idVenta: id_venta,
+          idCliente: Number(id_cliente),
+          monto: montoPagadoFinal.toFixed(2),
+          metodoPago: 'efectivo',
+          observaciones: 'Abono inicial al momento de la venta',
+        });
+      }
 
       for (let item of carrito) {
         const subtotalItem = Number(item.cantidad) * Number(item.precio_venta);
@@ -42,21 +97,27 @@ exports.crearVenta = async (req, res) => {
           subtotal: String(subtotalItem),
         });
 
+        // Solo descuenta inventario si el ítem maneja stock físico (excluye servicios)
         await tx
           .update(productos)
           .set({
             stockActual: sql`${productos.stockActual} - ${Number(item.cantidad)}`,
           })
-          .where(eq(productos.id, Number(item.id)));
+          .where(and(eq(productos.id, Number(item.id)), eq(productos.manejaStock, 1)));
       }
 
-      return { id_venta, numero_factura };
+      return {
+        id_venta,
+        numero_factura,
+        es_credito: esVentaCredito ? 1 : 0,
+        monto_pagado: montoPagadoFinal,
+        saldo_pendiente: saldoPendienteFinal,
+      };
     });
 
     res.status(201).json({
-      mensaje: 'Venta registrada con éxito',
-      id_venta: resultado.id_venta,
-      numero_factura: resultado.numero_factura,
+      mensaje: esVentaCredito ? 'Venta a crédito registrada con éxito' : 'Venta registrada con éxito',
+      ...resultado,
     });
 
   } catch (error) {
@@ -86,6 +147,9 @@ exports.obtenerVentas = async (req, res) => {
         impuesto: ventas.impuesto,
         total: ventas.total,
         metodo_pago: ventas.metodoPago,
+        es_credito: ventas.esCredito,
+        monto_pagado: ventas.montoPagado,
+        saldo_pendiente: ventas.saldoPendiente,
         observaciones: ventas.observaciones,
         anulada_por: ventas.anuladaPor,
         motivo_anulacion: ventas.motivoAnulacion,

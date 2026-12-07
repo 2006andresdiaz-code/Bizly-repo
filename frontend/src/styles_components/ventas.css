@@ -1,0 +1,390 @@
+/* src/styles_components/ventas.css */
+
+/* --- CARRITO DE COMPRAS (POS) ADAPTADO A MODO CLARO Y OSCURO --- */
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--bizly-border);
+  padding-bottom: 12px;
+}
+
+.cart-item-info {
+  flex: 1;
+  padding-right: 10px;
+}
+
+.cart-item-title {
+  display: block;
+  font-size: 0.9em;
+  font-weight: 600;
+  color: var(--bizly-text-heading);
+  margin-bottom: 4px;
+}
+
+.cart-item-price {
+  font-size: 0.85em;
+  color: var(--bizly-text-muted);
+}
+
+.cart-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Contenedor de los botones + y - */
+.qty-controls {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--bizly-border);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.qty-btn {
+  background: var(--bizly-bg-subtle);
+  border: none;
+  padding: 6px 12px;
+  cursor: pointer;
+  font-weight: bold;
+  color: var(--bizly-text-heading);
+  transition: background 0.2s ease;
+}
+
+.qty-btn:hover {
+  background: var(--bizly-border);
+}
+
+.qty-value {
+  padding: 0 12px;
+  font-size: 0.9em;
+  font-weight: 600;
+  min-width: 24px;
+  text-align: center;
+  background: var(--bizly-surface);
+  color: var(--bizly-text-strong);
+}
+
+/* Botón de eliminar (Caneca roja) */
+.btn-delete {
+  background: var(--bizly-danger-soft);
+  color: var(--bizly-danger);
+  border: none;
+  padding: 8px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-delete:hover {
+  background: var(--bizly-danger-light);
+  color: #ffffff;
+}
+
+/* Contenedor balanceado para Punto de Venta (POS) */
+.bizly-pos-layout {
+  display: flex;
+  gap: 22px;
+  align-items: flex-start;
+  width: 100%;
+}
+
+.bizly-pos-catalog {
+  flex: 2;
+  min-width: 0;
+}
+
+.bizly-pos-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.bizly-scanner-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background-color: var(--accent-color-soft);
+  border: 1px solid var(--accent-color-border);
+  color: var(--accent-color);
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.bizly-scanner-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--accent-color);
+  box-shadow: 0 0 0 3px var(--accent-color-soft);
+}
+
+.bizly-scanner-icon {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.bizly-pos-action-bar {
+  margin-bottom: 14px;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.bizly-pos-cat-select {
+  width: 210px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+.bizly-pos-feedback {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.bizly-pos-feedback.is-ok {
+  background-color: var(--bizly-success-soft);
+  color: var(--bizly-success);
+  border: 1px solid var(--accent-color-border);
+}
+
+.bizly-pos-feedback.is-error {
+  background-color: var(--bizly-danger-soft);
+  color: var(--bizly-danger);
+  border: 1px solid var(--bizly-danger-border);
+}
+
+.bizly-pos-cart {
+  flex: 1;
+  min-width: 310px;
+  background-color: var(--bg-surface);
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--bizly-shadow-sm);
+  height: fit-content;
+}
+
+.bizly-pos-cart-title {
+  margin: 0 0 14px 0;
+  color: var(--text-primary);
+  font-size: 1.1rem;
+}
+
+.bizly-pos-divider {
+  border: none;
+  border-bottom: 1px solid var(--border-color);
+  margin: 0 0 15px 0;
+}
+
+.bizly-pos-client-block {
+  margin-bottom: 15px;
+}
+
+.bizly-pos-label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+}
+
+.bizly-pos-required {
+  color: var(--bizly-danger);
+  font-weight: 700;
+}
+
+.bizly-pos-select {
+  width: 100%;
+  padding: 10px 12px;
+}
+
+.bizly-pos-select.is-attention {
+  border-color: var(--bizly-warning-border);
+  box-shadow: 0 0 0 2px var(--bizly-warning-bg);
+}
+
+.bizly-pos-client-note {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-top: 6px;
+}
+
+.bizly-pos-client-note strong {
+  color: var(--text-primary);
+}
+
+.bizly-pos-client-debt {
+  color: var(--bizly-warning-text);
+  font-weight: 600;
+}
+
+.bizly-pos-cart-empty {
+  text-align: center;
+  margin: 34px 0;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.bizly-pos-cart-list {
+  max-height: 310px;
+  overflow-y: auto;
+  padding-right: 4px;
+  margin-bottom: 12px;
+}
+
+.bizly-pos-credit-box {
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--accent-color-border);
+  border-radius: 10px;
+  padding: 12px;
+  margin-bottom: 14px;
+}
+
+.bizly-pos-credit-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.bizly-pos-credit-pill {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background-color: var(--bizly-warning-bg);
+  color: var(--bizly-warning-text);
+  border: 1px solid var(--bizly-warning-border);
+}
+
+.bizly-pos-abono-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 9px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background-color: var(--input-bg);
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  margin-bottom: 10px;
+}
+
+.bizly-pos-abono-input:focus {
+  outline: none;
+  border-color: var(--accent-color);
+}
+
+.bizly-pos-credit-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+}
+
+.bizly-pos-credit-summary > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.bizly-pos-credit-summary strong {
+  color: var(--text-primary);
+}
+
+.bizly-pos-credit-summary .is-balance strong {
+  color: var(--bizly-danger);
+}
+
+.bizly-pos-error-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background-color: var(--bizly-danger-soft);
+  border: 1px solid var(--bizly-danger-border);
+  color: var(--bizly-danger);
+  font-size: 0.84rem;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+.bizly-pos-total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 16px;
+}
+
+.bizly-pos-total-value {
+  color: var(--accent-color);
+}
+
+.bizly-pos-checkout-btn {
+  width: 100%;
+  padding: 13px 16px;
+  font-size: 1rem;
+  background-color: var(--accent-color);
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+  transition: filter 0.2s ease, opacity 0.2s ease;
+}
+
+.bizly-pos-checkout-btn:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+.bizly-pos-checkout-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+@media (max-width: 960px) {
+  .bizly-pos-layout {
+    flex-direction: column;
+  }
+
+  .bizly-pos-catalog,
+  .bizly-pos-layout .cart-panel {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .bizly-pos-action-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .bizly-pos-cat-select {
+    width: 100%;
+  }
+}

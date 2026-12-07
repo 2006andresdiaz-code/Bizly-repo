@@ -1,0 +1,1052 @@
+/* src/styles_components/Login.css */
+
+/* ==========================================================================
+   LOGIN SPLIT-SCREEN MODERNO (Prefijo exclusivo .bizly-login-)
+   Paleta oficial de Bizly: azul petróleo oscuro (#1a1a2e / #175d7e) + verde esmeralda (#4bd152 / #5cdb6d)
+   ========================================================================== */
+
+@keyframes bizly-login-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bizly-login-error-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bizly-login-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.bizly-login-page {
+  width: 100%;
+  height: 100vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: flex;
+  align-items: flex-start;
+  background-color: var(--bizly-bg-app);
+  font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* --- COLUMNA IZQUIERDA: PANEL DE MARCA (45%) — FIJO AL HACER SCROLL EN DESKTOP --- */
+.bizly-login-brand-panel {
+  position: sticky;
+  top: 0;
+  width: 45%;
+  height: 100vh;
+  padding: 48px 52px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: linear-gradient(150deg, #e7f3f7 0%, #edf6f3 54%, #e2f4ea 100%);
+  color: var(--text-primary);
+  border-right: 1px solid var(--border-color);
+  overflow: hidden;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+/* Detalles geométricos y brillo radial sutiles en CSS puro */
+.bizly-login-brand-panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 82% 18%, rgba(75, 209, 82, 0.16) 0%, rgba(75, 209, 82, 0) 48%),
+    radial-gradient(circle at 14% 86%, rgba(23, 93, 126, 0.14) 0%, rgba(23, 93, 126, 0) 48%),
+    linear-gradient(rgba(23, 93, 126, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(23, 93, 126, 0.045) 1px, transparent 1px);
+  background-size: auto, auto, 42px 42px, 42px 42px;
+  pointer-events: none;
+}
+
+[data-theme="dark"] .bizly-login-brand-panel {
+  background: linear-gradient(150deg, #0d1628 0%, #10253a 54%, #12364c 100%);
+  color: #f8fafc;
+  border-right: 1px solid var(--border-color);
+}
+
+[data-theme="dark"] .bizly-login-brand-panel::before {
+  background-image:
+    radial-gradient(circle at 82% 18%, rgba(92, 219, 109, 0.2) 0%, rgba(92, 219, 109, 0) 48%),
+    radial-gradient(circle at 14% 86%, rgba(100, 181, 246, 0.15) 0%, rgba(100, 181, 246, 0) 46%),
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+}
+
+.bizly-login-brand-top,
+.bizly-login-brand-center,
+.bizly-login-brand-bottom {
+  position: relative;
+  z-index: 1;
+}
+
+.bizly-login-logo-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .bizly-login-logo-link {
+  color: #f8fafc;
+}
+
+.bizly-login-logo-img {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  object-fit: cover;
+  background-color: #ffffff;
+  padding: 3px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 8px 20px rgba(23, 93, 126, 0.14);
+}
+
+[data-theme="dark"] .bizly-login-logo-img {
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.32);
+}
+
+.bizly-login-logo-name {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--bizly-primary-dark);
+}
+
+[data-theme="dark"] .bizly-login-logo-name {
+  color: #f8fafc;
+}
+
+.bizly-login-brand-center {
+  margin: auto 0;
+  padding: 32px 0;
+  max-width: 440px;
+}
+
+.bizly-login-brand-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background-color: rgba(75, 209, 82, 0.14);
+  border: 1px solid rgba(22, 163, 74, 0.28);
+  color: #15803d;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  margin-bottom: 18px;
+}
+
+[data-theme="dark"] .bizly-login-brand-badge {
+  background-color: rgba(92, 219, 109, 0.15);
+  border-color: rgba(92, 219, 109, 0.38);
+  color: #81C784;
+}
+
+.bizly-login-brand-title {
+  margin: 0 0 14px;
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  color: var(--bizly-primary-dark);
+}
+
+[data-theme="dark"] .bizly-login-brand-title {
+  color: #f8fafc;
+}
+
+.bizly-login-brand-subtitle {
+  margin: 0 0 32px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #334e68;
+}
+
+[data-theme="dark"] .bizly-login-brand-subtitle {
+  color: rgba(226, 232, 240, 0.78);
+}
+
+.bizly-login-highlights {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.bizly-login-highlight-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.bizly-login-highlight-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background-color: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(23, 93, 126, 0.18);
+  color: var(--bizly-petrol);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 10px rgba(23, 93, 126, 0.08);
+}
+
+[data-theme="dark"] .bizly-login-highlight-icon {
+  background-color: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #5cdb6d;
+  box-shadow: none;
+}
+
+.bizly-login-highlight-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.bizly-login-highlight-text strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--bizly-primary-dark);
+  margin-bottom: 2px;
+}
+
+[data-theme="dark"] .bizly-login-highlight-text strong {
+  color: #f8fafc;
+}
+
+.bizly-login-highlight-text span {
+  display: block;
+  font-size: 13px;
+  color: #486581;
+  line-height: 1.4;
+}
+
+[data-theme="dark"] .bizly-login-highlight-text span {
+  color: rgba(226, 232, 240, 0.72);
+}
+
+.bizly-login-brand-bottom {
+  font-size: 12px;
+  color: #486581;
+}
+
+[data-theme="dark"] .bizly-login-brand-bottom {
+  color: rgba(226, 232, 240, 0.6);
+}
+
+/* --- COLUMNA DERECHA: FORMULARIO (55%) --- */
+.bizly-login-form-panel {
+  flex: 1;
+  width: 55%;
+  min-height: 100vh;
+  background-color: var(--bizly-bg-app);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 2.5rem 1.5rem;
+  box-sizing: border-box;
+  transition: background-color 0.22s ease;
+}
+
+.bizly-login-mobile-brand {
+  display: none;
+}
+
+.bizly-login-top-bar {
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.bizly-login-card-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.bizly-login-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--bizly-text-muted);
+  text-decoration: none;
+  transition: color 0.18s ease, transform 0.18s ease;
+}
+
+.bizly-login-back-link:hover {
+  color: var(--bizly-emerald);
+  transform: translateX(-2px);
+}
+
+.bizly-login-brand-home-link {
+  text-decoration: none;
+}
+
+.bizly-login-select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border: 1px solid var(--bizly-border-strong);
+  border-radius: 8px;
+  font-size: 14px;
+  background-color: var(--bizly-input-bg);
+  color: var(--bizly-text-strong);
+  outline: none;
+}
+
+.bizly-login-select:focus {
+  border-color: var(--bizly-emerald);
+  box-shadow: 0 0 0 3px rgba(75, 209, 82, 0.16);
+}
+
+.bizly-login-form-wrap {
+  width: 100%;
+  max-width: 420px;
+  margin: auto;
+  background-color: var(--bizly-surface);
+  border-radius: 22px;
+  padding: 40px 36px;
+  border: 1px solid var(--bizly-border);
+  box-shadow: var(--bizly-shadow-md);
+  box-sizing: border-box;
+  animation: bizly-login-fade-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.bizly-login-form-wrap-wide {
+  max-width: 640px;
+  padding: 26px 30px;
+}
+
+.bizly-login-form-wrap-wide .bizly-login-card-brand {
+  margin-bottom: 8px;
+}
+
+.bizly-login-form-wrap-wide .bizly-login-form-header {
+  margin-bottom: 16px;
+}
+
+.bizly-login-form-wrap-wide .bizly-login-footer {
+  margin-top: 16px;
+  padding-top: 14px;
+}
+
+.bizly-login-top-bar-wide {
+  max-width: 640px;
+  margin-bottom: 12px;
+}
+
+.bizly-login-form-compact {
+  gap: 12px;
+}
+
+.bizly-login-form-compact .bizly-login-input {
+  padding: 10px 13px;
+}
+
+.bizly-login-form-compact .bizly-login-input-password {
+  padding-right: 40px;
+}
+
+.bizly-login-logo-uploader-compact {
+  padding: 8px 12px;
+  gap: 12px;
+}
+
+.bizly-login-logo-uploader-compact .bizly-login-logo-preview {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+.bizly-login-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.bizly-login-checkbox-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 12px;
+  color: var(--bizly-text-muted);
+  line-height: 1.45;
+  cursor: pointer;
+}
+
+.bizly-login-checkbox-row input[type="checkbox"] {
+  margin-top: 2px;
+  accent-color: var(--bizly-emerald);
+  cursor: pointer;
+}
+
+.bizly-login-checkbox-row a {
+  color: var(--bizly-petrol);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.bizly-login-checkbox-row a:hover {
+  color: var(--bizly-emerald);
+  text-decoration: underline;
+}
+
+.bizly-login-success-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background-color: var(--bizly-success-soft);
+  border: 1px solid rgba(75, 209, 82, 0.4);
+  color: var(--bizly-success);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.45;
+  margin-bottom: 20px;
+  animation: bizly-login-error-in 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.bizly-login-success-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  margin-top: 1px;
+  color: var(--bizly-success);
+}
+
+.bizly-login-form-header {
+  margin-bottom: 28px;
+}
+
+.bizly-login-form-title {
+  margin: 0 0 8px;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--bizly-text-strong);
+}
+
+.bizly-login-form-subtitle {
+  margin: 0;
+  font-size: 14px;
+  color: var(--bizly-text-muted);
+  line-height: 1.5;
+}
+
+/* Banner de error inline estilizado (sin alert() nativo) */
+.bizly-login-error-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background-color: var(--bizly-danger-soft);
+  border: 1px solid var(--bizly-danger-border);
+  color: var(--bizly-danger);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.45;
+  margin-bottom: 20px;
+  animation: bizly-login-error-in 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.bizly-login-error-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  margin-top: 1px;
+  color: var(--bizly-danger);
+}
+
+.bizly-login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.bizly-login-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.bizly-login-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.bizly-login-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--bizly-text-body);
+}
+
+.bizly-login-forgot {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--bizly-petrol);
+  text-decoration: none;
+  transition: color 0.18s ease;
+}
+
+.bizly-login-forgot:hover {
+  color: var(--bizly-emerald);
+  text-decoration: underline;
+}
+
+.bizly-login-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.bizly-login-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--bizly-border-strong);
+  background-color: var(--bizly-input-bg);
+  color: var(--bizly-text-strong);
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.bizly-login-input::placeholder {
+  color: var(--bizly-text-muted);
+}
+
+.bizly-login-input:focus {
+  border-color: var(--bizly-emerald);
+  box-shadow: 0 0 0 4px rgba(75, 209, 82, 0.16);
+}
+
+.bizly-login-input-password {
+  padding-right: 44px;
+}
+
+/* Botón ojo para mostrar / ocultar contraseña */
+.bizly-login-eye-btn {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: var(--bizly-text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: color 0.18s ease, background-color 0.18s ease;
+}
+
+.bizly-login-eye-btn:hover {
+  color: var(--bizly-text-strong);
+  background-color: var(--bizly-bg-subtle);
+}
+
+.bizly-login-eye-btn:focus-visible {
+  outline: 2px solid var(--bizly-emerald);
+  outline-offset: 1px;
+}
+
+.bizly-login-eye-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Botón principal Iniciar sesión */
+.bizly-login-submit {
+  width: 100%;
+  margin-top: 4px;
+  padding: 13px 18px;
+  border-radius: 12px;
+  border: none;
+  background: linear-gradient(135deg, #4bd152 0%, #39b842 100%);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-shadow: 0 8px 18px rgba(75, 209, 82, 0.28);
+  transition:
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.2s ease,
+    filter 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.bizly-login-submit:hover:not(:disabled) {
+  transform: translateY(-2px);
+  filter: brightness(1.03);
+  box-shadow: 0 12px 24px rgba(75, 209, 82, 0.36);
+}
+
+.bizly-login-submit:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.bizly-login-submit:disabled {
+  opacity: 0.78;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Mini spinner CSS puro para estado loading */
+.bizly-login-spinner {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2.5px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #ffffff;
+  animation: bizly-login-spin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+
+/* Enlace secundario Crear cuenta */
+.bizly-login-footer {
+  margin-top: 26px;
+  padding-top: 20px;
+  border-top: 1px solid var(--bizly-border);
+  text-align: center;
+  font-size: 13px;
+  color: var(--bizly-text-muted);
+}
+
+.bizly-login-register-link {
+  color: var(--bizly-petrol);
+  font-weight: 700;
+  text-decoration: none;
+  margin-left: 4px;
+  transition: color 0.18s ease;
+}
+
+.bizly-login-register-link:hover {
+  color: var(--bizly-emerald);
+  text-decoration: underline;
+}
+
+/* --- CARGA OPCIONAL DE LOGO DEL NEGOCIO (Registro.jsx) --- */
+.bizly-login-logo-uploader {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px dashed var(--border-strong);
+  background-color: var(--bg-subtle);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.bizly-login-logo-uploader:hover {
+  border-color: var(--bizly-emerald);
+}
+
+.bizly-login-logo-preview {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  overflow: hidden;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--bizly-petrol) 0%, var(--bizly-emerald) 100%);
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  border: 1px solid var(--border-color);
+}
+
+.bizly-login-logo-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  background-color: var(--bg-surface);
+}
+
+.bizly-login-logo-upload-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.bizly-login-logo-upload-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.bizly-login-file-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.bizly-login-file-btn:hover {
+  border-color: var(--bizly-emerald);
+  background-color: var(--bg-app);
+}
+
+.bizly-login-file-input {
+  display: none;
+}
+
+.bizly-login-file-remove {
+  background: transparent;
+  border: none;
+  color: var(--bizly-danger);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 6px;
+}
+
+.bizly-login-file-remove:hover {
+  background-color: var(--bizly-danger-soft);
+}
+
+.bizly-login-logo-hint {
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+/* --- RESPONSIVE (< 900px) --- */
+@media (max-width: 900px) {
+  .bizly-login-page {
+    flex-direction: column;
+  }
+
+  .bizly-login-brand-panel {
+    position: static;
+    height: auto;
+    display: none;
+  }
+
+  .bizly-login-form-panel {
+    width: 100%;
+    min-height: 100vh;
+    justify-content: flex-start;
+    padding: 1.25rem 1rem 3rem;
+  }
+
+  .bizly-login-mobile-brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: calc(100% + 40px);
+    margin: 0 -20px 20px;
+    padding: 18px 20px;
+    background: linear-gradient(135deg, #e7f3f7 0%, #e2f4ea 100%);
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  [data-theme="dark"] .bizly-login-mobile-brand {
+    background: linear-gradient(135deg, #0d1628 0%, #12364c 100%);
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .bizly-login-form-wrap {
+    padding: 24px 20px;
+    border-radius: 18px;
+  }
+}
+
+@media (max-width: 640px) {
+  .bizly-login-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bizly-login-form-wrap,
+  .bizly-login-error-banner,
+  .bizly-login-success-banner,
+  .bizly-login-spinner {
+    animation: none;
+  }
+}
+
+/* ==========================================================================
+   ESTILOS COMPARTIDOS LEGACY PARA Registro.jsx Y RecuperarPassword.jsx
+   (Adaptados a Modo Claro y Modo Oscuro)
+   ========================================================================== */
+:root {
+  --bizly-blue: #5cdb6d;
+  --bizly-green: #4bd152;
+  --bg-color: #175d7e;
+  --text-dark: var(--bizly-text-strong);
+  --text-light: var(--bizly-text-muted);
+  --border-color: var(--bizly-border-strong);
+}
+
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  height: 100vh;
+  overflow-y: auto;
+  padding: 24px 16px;
+  background: linear-gradient(145deg, #1a1a2e 0%, #175d7e 100%);
+  box-sizing: border-box;
+}
+
+[data-theme="dark"] .login-container {
+  background: linear-gradient(145deg, #0b1220 0%, #132c42 100%);
+}
+
+.login-card {
+  background: var(--bizly-surface);
+  color: var(--bizly-text-strong);
+  padding: 36px;
+  border-radius: 18px;
+  box-shadow: var(--bizly-shadow-md);
+  width: 100%;
+  max-width: 440px;
+  border: 1px solid var(--bizly-border);
+  box-sizing: border-box;
+  margin: auto;
+}
+
+.login-header {
+  margin-bottom: 26px;
+}
+
+.logo-placeholder {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.bizly-logo {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--bizly-emerald);
+  background-color: #ffffff;
+}
+
+.logo-placeholder h2 {
+  margin: 0;
+  color: var(--bizly-text-strong);
+  font-size: 24px;
+}
+
+.login-header h3 {
+  margin: 0 0 5px 0;
+  color: var(--bizly-text-strong);
+  font-size: 22px;
+}
+
+.login-header p {
+  margin: 0;
+  color: var(--bizly-text-muted);
+  font-size: 14px;
+}
+
+.input-group {
+  margin-bottom: 18px;
+  display: flex;
+  flex-direction: column;
+}
+
+.input-group label {
+  font-size: 13px;
+  color: var(--bizly-text-body);
+  margin-bottom: 7px;
+  font-weight: 600;
+}
+
+.input-group label span {
+  color: var(--bizly-danger);
+}
+
+.input-group input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border: 1px solid var(--bizly-border-strong);
+  border-radius: 8px;
+  font-size: 14px;
+  background-color: var(--bizly-input-bg);
+  color: var(--bizly-text-strong);
+  outline: none;
+  transition: all 0.25s ease;
+}
+
+.input-group input:focus {
+  border-color: var(--bizly-emerald);
+  box-shadow: 0 0 0 3px rgba(75, 209, 82, 0.16);
+}
+
+.btn-submit {
+  width: 100%;
+  padding: 13px;
+  background-color: var(--bizly-emerald);
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.25s ease, transform 0.2s ease;
+  margin-top: 8px;
+}
+
+.btn-submit:hover {
+  background-color: #3cb843;
+  transform: translateY(-1px);
+}
+
+.login-footer {
+  margin-top: 24px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--bizly-text-muted);
+}
+
+.login-footer a {
+  color: var(--bizly-emerald);
+  font-weight: 700;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.login-footer a:hover {
+  text-decoration: underline;
+}
+
+.login-footer span {
+  margin: 0 8px;
+}
+
+.input-row {
+  display: flex;
+  gap: 14px;
+  width: 100%;
+}
+
+.input-row .input-group {
+  flex: 1;
+  min-width: 0;
+}
+
+.helper-text {
+  font-size: 11px;
+  color: var(--bizly-text-muted);
+  margin-top: 4px;
+}
+
+.checkbox-group {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 20px;
+  font-size: 12px;
+  color: var(--bizly-text-muted);
+}
+
+.checkbox-group input {
+  margin-top: 3px;
+  accent-color: var(--bizly-emerald);
+}
+
+.checkbox-group a {
+  color: var(--bizly-emerald);
+  text-decoration: none;
+}
+
+.checkbox-group a:hover {
+  text-decoration: underline;
+}
+
+/* --- MARCA BIZLY ENCIMA DEL TÍTULO "CREAR CUENTA" --- */
+.bizly-login-card-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.bizly-login-card-brand-img {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  object-fit: cover;
+  background-color: #ffffff;
+  padding: 2px;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--bizly-shadow-sm);
+}
+
+.bizly-login-card-brand-name {
+  font-size: 1.12rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}

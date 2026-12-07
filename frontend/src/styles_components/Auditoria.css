@@ -1,0 +1,192 @@
+/* src/styles_components/Auditoria.css */
+.audit-list {
+  background: var(--bg-surface);
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--bizly-shadow-sm);
+}
+
+.audit-item {
+  display: flex;
+  align-items: center;
+  padding: 15px 20px;
+  border-bottom: 1px solid var(--border-color);
+}
+.audit-item:last-child {
+  border-bottom: none;
+}
+
+.audit-avatar-container {
+  margin-right: 15px;
+}
+
+.audit-avatar {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 13px;
+  color: #ffffff;
+}
+.bg-blue {
+  background-color: #64B5F6;
+}
+.bg-purple {
+  background-color: #d8b4fe;
+  color: #6b21a8;
+}
+
+.audit-info {
+  flex: 1;
+}
+
+.audit-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.audit-name {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--text-primary);
+}
+.audit-module {
+  font-size: 13px;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.audit-badge {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-weight: 600;
+}
+.badge-green {
+  background-color: var(--bizly-success-soft);
+  color: var(--bizly-success);
+}
+.badge-blue {
+  background-color: var(--bizly-link-blue-soft);
+  color: var(--bizly-link-blue);
+}
+
+.audit-desc {
+  font-size: 13px;
+  color: var(--bizly-text-body);
+}
+.audit-time {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+/* --- KPIs y filtros rápidos de Auditoría --- */
+.bizly-audit-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.bizly-audit-kpi {
+  text-align: left;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.15s ease;
+}
+
+.bizly-audit-kpi:hover {
+  border-color: var(--accent-color);
+}
+
+.bizly-audit-kpi.is-active {
+  background-color: var(--accent-color-soft);
+  border-color: var(--accent-color);
+}
+
+.bizly-audit-kpi-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.bizly-audit-kpi.is-active .bizly-audit-kpi-label {
+  color: var(--accent-color);
+}
+
+.bizly-audit-kpi-value {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.bizly-audit-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.bizly-audit-feed {
+  margin-top: 18px;
+}
+
+.bizly-audit-loading {
+  color: var(--text-secondary);
+  padding: 16px 4px;
+}
+
+.bizly-audit-row {
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.bizly-audit-row-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: 1;
+  min-width: 220px;
+}
+
+.bizly-audit-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--accent-color-soft);
+  border: 1px solid var(--accent-color-border);
+  color: var(--accent-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.85rem;
+  flex-shrink: 0;
+}
+
+.bizly-audit-time {
+  white-space: nowrap;
+}
+
+@media (max-width: 820px) {
+  .bizly-audit-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

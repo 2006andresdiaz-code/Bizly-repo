@@ -1,0 +1,946 @@
+/* src/styles_components/Landing.css */
+
+@keyframes bizly-landing-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bizly-landing-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes bizly-landing-bar-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* --- CONTENEDOR RAÍZ CON SCROLL PROPIO Y SOPORTE DE MODO OSCURO --- */
+.bizly-landing-page {
+  width: 100%;
+  height: 100vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  background-color: var(--bizly-bg-app);
+  color: var(--bizly-text-strong);
+  font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.55;
+  transition: background-color 0.22s ease, color 0.22s ease;
+}
+
+.bizly-landing-inner {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* --- A) NAVBAR FIJA --- */
+.bizly-landing-header {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: var(--bizly-header-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--bizly-border);
+}
+
+.bizly-landing-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  height: 72px;
+}
+
+.bizly-landing-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--bizly-text-strong);
+  font-weight: 800;
+  font-size: 20px;
+  letter-spacing: -0.02em;
+}
+
+.bizly-landing-brand-logo {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  object-fit: cover;
+  background: #ffffff;
+  border: 1px solid var(--bizly-border);
+  padding: 2px;
+  box-shadow: var(--bizly-shadow-sm);
+}
+
+.bizly-landing-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.bizly-landing-nav-link {
+  color: var(--bizly-text-body);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  transition: color 0.18s ease;
+}
+
+.bizly-landing-nav-link:hover {
+  color: var(--bizly-emerald);
+}
+
+.bizly-landing-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* --- BOTONES --- */
+.bizly-landing-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition:
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    color 0.2s ease;
+  white-space: nowrap;
+}
+
+.bizly-landing-btn-lg {
+  padding: 13px 24px;
+  font-size: 15px;
+  border-radius: 14px;
+}
+
+.bizly-landing-btn-emerald {
+  background: linear-gradient(135deg, #4bd152 0%, #39b842 100%);
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(75, 209, 82, 0.28);
+}
+
+.bizly-landing-btn-emerald:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.04);
+  box-shadow: 0 12px 26px rgba(75, 209, 82, 0.38);
+}
+
+.bizly-landing-btn-secondary {
+  background-color: var(--bizly-surface);
+  color: var(--bizly-text-strong);
+  border-color: var(--bizly-border-strong);
+  box-shadow: var(--bizly-shadow-sm);
+}
+
+.bizly-landing-btn-secondary:hover {
+  transform: translateY(-2px);
+  border-color: var(--bizly-emerald);
+  color: var(--bizly-emerald);
+}
+
+.bizly-landing-btn-ghost {
+  background-color: transparent;
+  color: var(--bizly-text-heading);
+}
+
+.bizly-landing-btn-ghost:hover {
+  background-color: var(--bizly-bg-subtle);
+  color: var(--bizly-text-strong);
+}
+
+/* --- B) HERO SECTION --- */
+.bizly-landing-hero {
+  position: relative;
+  padding: 64px 0 84px;
+  overflow: hidden;
+}
+
+.bizly-landing-hero::before {
+  content: '';
+  position: absolute;
+  top: -120px;
+  right: -80px;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(75, 209, 82, 0.14) 0%, rgba(75, 209, 82, 0) 70%);
+  pointer-events: none;
+}
+
+.bizly-landing-hero::after {
+  content: '';
+  position: absolute;
+  bottom: -140px;
+  left: -100px;
+  width: 460px;
+  height: 460px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(23, 93, 126, 0.14) 0%, rgba(23, 93, 126, 0) 70%);
+  pointer-events: none;
+}
+
+.bizly-landing-hero-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: center;
+}
+
+.bizly-landing-hero-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  animation: bizly-landing-fade-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.bizly-landing-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background-color: var(--bizly-surface);
+  border: 1px solid var(--bizly-border);
+  box-shadow: var(--bizly-shadow-sm);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--bizly-text-heading);
+}
+
+.bizly-landing-badge-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--bizly-emerald);
+  box-shadow: 0 0 0 4px var(--bizly-accent-green-soft);
+}
+
+.bizly-landing-hero-title {
+  margin: 0;
+  font-size: 46px;
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  color: var(--bizly-text-strong);
+}
+
+.bizly-landing-hero-highlight {
+  color: var(--bizly-petrol);
+}
+
+[data-theme="dark"] .bizly-landing-hero-highlight {
+  color: var(--bizly-emerald-bright);
+}
+
+.bizly-landing-hero-subtitle {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--bizly-text-body);
+  max-width: 540px;
+}
+
+.bizly-landing-hero-ctas {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.bizly-landing-trust-row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+  padding-top: 18px;
+  border-top: 1px solid var(--bizly-border);
+  width: 100%;
+}
+
+.bizly-landing-trust-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--bizly-text-muted);
+}
+
+.bizly-landing-trust-check {
+  color: var(--bizly-emerald);
+  font-weight: 800;
+}
+
+/* --- PREVIEW VISUAL DEL PANEL --- */
+.bizly-landing-hero-visual {
+  position: relative;
+  animation: bizly-landing-fade-up 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+}
+
+.bizly-landing-mockup {
+  position: relative;
+  background-color: var(--bizly-surface);
+  border-radius: 22px;
+  border: 1px solid var(--bizly-border);
+  box-shadow: var(--bizly-shadow-md);
+  overflow: hidden;
+  animation: bizly-landing-float 6s ease-in-out infinite;
+  transition: transform 0.3s ease;
+}
+
+.bizly-landing-mockup:hover {
+  animation-play-state: paused;
+  transform: translateY(-5px);
+}
+
+.bizly-landing-mockup-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background-color: var(--bizly-bg-subtle);
+  border-bottom: 1px solid var(--bizly-border);
+}
+
+.bizly-landing-mockup-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.bizly-landing-mockup-dots span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.bizly-landing-mockup-dots span:first-child { background-color: var(--bizly-danger-light); }
+.bizly-landing-mockup-dots span:nth-child(2) { background-color: var(--bizly-accent-blue); }
+.bizly-landing-mockup-dots span:nth-child(3) { background-color: var(--bizly-emerald); }
+
+.bizly-landing-mockup-url {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--bizly-text-muted);
+  background-color: var(--bizly-surface);
+  padding: 3px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--bizly-border);
+}
+
+.bizly-landing-mockup-body {
+  display: flex;
+  gap: 12px;
+  padding: 14px;
+  background-color: var(--bizly-bg-app);
+}
+
+.bizly-landing-mockup-rail {
+  width: 38px;
+  border-radius: 12px;
+  background-color: #1a1a2e;
+  padding: 10px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.bizly-landing-mockup-rail-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 6px;
+  background-color: rgba(255, 255, 255, 0.14);
+}
+
+.bizly-landing-mockup-rail-dot-active {
+  background-color: #5cdb6d;
+}
+
+.bizly-landing-mockup-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bizly-landing-mockup-hero {
+  background: linear-gradient(135deg, #1a1a2e 0%, #175d7e 100%);
+  color: #ffffff;
+  border-radius: 14px;
+  padding: 14px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.bizly-landing-mockup-hero span {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.6px;
+  color: rgba(255, 255, 255, 0.72);
+  font-weight: 700;
+}
+
+.bizly-landing-mockup-hero strong {
+  display: block;
+  font-size: 20px;
+  font-weight: 800;
+  margin-top: 2px;
+}
+
+.bizly-landing-mockup-pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background-color: rgba(92, 219, 109, 0.2);
+  color: #81C784 !important;
+  font-size: 11px !important;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.bizly-landing-mockup-kpis {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.bizly-landing-mockup-kpi {
+  background-color: var(--bizly-surface);
+  border: 1px solid var(--bizly-border);
+  border-radius: 12px;
+  padding: 10px;
+}
+
+.bizly-landing-mockup-kpi span {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--bizly-text-muted);
+}
+
+.bizly-landing-mockup-kpi strong {
+  display: block;
+  margin-top: 3px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--bizly-text-strong);
+}
+
+.bizly-landing-mockup-chart {
+  background-color: var(--bizly-surface);
+  border: 1px solid var(--bizly-border);
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bizly-landing-mockup-chart-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--bizly-text-heading);
+  margin: 0;
+}
+
+.bizly-landing-mockup-bar-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.bizly-landing-mockup-bar-row div:first-child {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--bizly-text-muted);
+  font-weight: 600;
+}
+
+.bizly-landing-mockup-track {
+  height: 7px;
+  border-radius: 999px;
+  background-color: var(--bizly-bg-subtle);
+  overflow: hidden;
+}
+
+.bizly-landing-mockup-fill {
+  height: 100%;
+  border-radius: 999px;
+  transform-origin: left center;
+  animation: bizly-landing-bar-fill 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.bizly-landing-mockup-fill-1 {
+  width: 94%;
+  background: linear-gradient(90deg, #175d7e 0%, #4bd152 100%);
+}
+
+.bizly-landing-mockup-fill-2 {
+  width: 88%;
+  background: linear-gradient(90deg, #4bd152 0%, #81C784 100%);
+}
+
+.bizly-landing-mockup-toast {
+  position: absolute;
+  right: 16px;
+  bottom: -14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border-radius: 14px;
+  background-color: var(--bizly-surface);
+  border: 1px solid var(--bizly-border);
+  box-shadow: var(--bizly-shadow-md);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--bizly-text-heading);
+}
+
+.bizly-landing-mockup-toast-icon {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background-color: var(--bizly-success-soft);
+  color: var(--bizly-success);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+}
+
+/* --- SECCIONES COMPARTIDAS --- */
+.bizly-landing-section {
+  padding: 78px 0;
+}
+
+.bizly-landing-section-alt {
+  background-color: var(--bizly-surface);
+  border-top: 1px solid var(--bizly-border);
+  border-bottom: 1px solid var(--bizly-border);
+}
+
+.bizly-landing-section-head {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto 44px;
+}
+
+.bizly-landing-section-tag {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background-color: var(--bizly-accent-green-soft);
+  color: var(--bizly-success);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 12px;
+}
+
+.bizly-landing-section-title {
+  margin: 0 0 10px;
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--bizly-text-strong);
+  line-height: 1.2;
+}
+
+.bizly-landing-section-desc {
+  margin: 0;
+  font-size: 15px;
+  color: var(--bizly-text-body);
+}
+
+/* --- C) CÓMO FUNCIONA (3 PASOS) --- */
+.bizly-landing-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.bizly-landing-step-card {
+  background-color: var(--bizly-bg-app);
+  border: 1px solid var(--bizly-border);
+  border-radius: 20px;
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.bizly-landing-step-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--bizly-emerald);
+  box-shadow: var(--bizly-shadow-md);
+}
+
+.bizly-landing-step-num {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #1a1a2e 0%, #175d7e 100%);
+  color: #5cdb6d;
+  font-size: 15px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bizly-landing-step-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--bizly-text-strong);
+}
+
+.bizly-landing-step-desc {
+  margin: 0;
+  font-size: 14px;
+  color: var(--bizly-text-body);
+  line-height: 1.6;
+}
+
+/* --- D) TIPOS DE NEGOCIO --- */
+.bizly-landing-biz-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 18px;
+}
+
+.bizly-landing-biz-card {
+  background-color: var(--bizly-surface);
+  border: 1px solid var(--bizly-border);
+  border-radius: 18px;
+  padding: 22px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: var(--bizly-shadow-sm);
+  transition: transform 0.22s ease, border-color 0.22s ease;
+}
+
+.bizly-landing-biz-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--bizly-petrol);
+}
+
+.bizly-landing-biz-chip {
+  align-self: flex-start;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background-color: var(--bizly-link-blue-soft);
+  color: var(--bizly-link-blue);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.bizly-landing-biz-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--bizly-text-strong);
+}
+
+.bizly-landing-biz-desc {
+  margin: 0;
+  font-size: 13px;
+  color: var(--bizly-text-body);
+  line-height: 1.55;
+}
+
+/* --- E) PREGUNTAS FRECUENTES (FAQ ACORDEÓN) --- */
+.bizly-landing-faq-list {
+  max-width: 780px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.bizly-landing-faq-item {
+  background-color: var(--bizly-bg-app);
+  border: 1px solid var(--bizly-border);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: border-color 0.2s ease;
+}
+
+.bizly-landing-faq-open {
+  border-color: var(--bizly-emerald);
+}
+
+.bizly-landing-faq-trigger {
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 20px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  text-align: left;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--bizly-text-strong);
+  cursor: pointer;
+}
+
+.bizly-landing-faq-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background-color: var(--bizly-surface);
+  border: 1px solid var(--bizly-border);
+  color: var(--bizly-emerald);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.bizly-landing-faq-answer-wrap {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.26s ease;
+}
+
+.bizly-landing-faq-open .bizly-landing-faq-answer-wrap {
+  grid-template-rows: 1fr;
+}
+
+.bizly-landing-faq-answer {
+  overflow: hidden;
+  margin: 0;
+  padding: 0 22px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--bizly-text-body);
+}
+
+.bizly-landing-faq-open .bizly-landing-faq-answer {
+  padding-bottom: 20px;
+}
+
+/* --- F) CTA FINAL + FOOTER --- */
+.bizly-landing-cta-section {
+  padding: 64px 0;
+}
+
+.bizly-landing-cta-banner {
+  background: linear-gradient(135deg, #1a1a2e 0%, #175d7e 100%);
+  color: #ffffff;
+  border-radius: 24px;
+  padding: 44px 42px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  flex-wrap: wrap;
+  box-shadow: 0 18px 40px rgba(26, 26, 46, 0.22);
+}
+
+.bizly-landing-cta-copy {
+  max-width: 580px;
+}
+
+.bizly-landing-cta-copy h2 {
+  margin: 0 0 10px;
+  font-size: 28px;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.2;
+}
+
+.bizly-landing-cta-copy p {
+  margin: 0;
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.bizly-landing-footer {
+  background-color: #11192c;
+  color: #f8fafc;
+  padding: 34px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.bizly-landing-footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.bizly-landing-footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 18px;
+  color: #ffffff;
+}
+
+.bizly-landing-footer-links {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+
+.bizly-landing-footer-link {
+  color: #94a3b8;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  transition: color 0.18s ease;
+}
+
+.bizly-landing-footer-link:hover {
+  color: #5cdb6d;
+}
+
+.bizly-landing-footer-copy {
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 1024px) {
+  .bizly-landing-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 42px;
+  }
+
+  .bizly-landing-hero-content {
+    align-items: center;
+    text-align: center;
+  }
+
+  .bizly-landing-hero-ctas,
+  .bizly-landing-trust-row {
+    justify-content: center;
+  }
+
+  .bizly-landing-steps-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .bizly-landing-inner {
+    padding: 0 16px;
+  }
+
+  .bizly-landing-nav-links {
+    display: none;
+  }
+
+  .bizly-landing-hero {
+    padding: 40px 0 60px;
+  }
+
+  .bizly-landing-hero-title {
+    font-size: 32px;
+  }
+
+  .bizly-landing-mockup-kpis {
+    grid-template-columns: 1fr;
+  }
+
+  .bizly-landing-mockup-toast {
+    position: static;
+    margin: 12px auto 0;
+    display: flex;
+    justify-content: center;
+  }
+
+  .bizly-landing-section {
+    padding: 54px 0;
+  }
+
+  .bizly-landing-section-title {
+    font-size: 26px;
+  }
+
+  .bizly-landing-cta-banner {
+    padding: 30px 24px;
+  }
+
+  .bizly-landing-cta-copy h2 {
+    font-size: 23px;
+  }
+}
+
+@media (max-width: 480px) {
+  .bizly-landing-nav-actions .bizly-landing-btn-ghost {
+    display: none;
+  }
+
+  .bizly-landing-hero-ctas {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .bizly-landing-hero-ctas .bizly-landing-btn {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bizly-landing-hero-content,
+  .bizly-landing-hero-visual,
+  .bizly-landing-mockup,
+  .bizly-landing-mockup-fill {
+    animation: none;
+  }
+}

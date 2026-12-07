@@ -1,0 +1,25 @@
+# Dependencias
+node_modules/
+**/node_modules/
+
+# Variables de entorno y secretos
+.env
+**/.env
+.env.*
+!**/.env.example
+
+# Builds y salidas generadas
+dist/
+**/dist/
+build/
+**/build/
+
+# Reportes temporales de auditoría y pruebas de carga
+semgrep-report.json
+semgrep-resumen.md
+k6-summary.json
+**/k6-summary.json
+
+# Logs
+*.log
+npm-debug.log*

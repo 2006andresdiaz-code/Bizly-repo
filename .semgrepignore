@@ -1,0 +1,12 @@
+# Dependencias y compilaciones
+node_modules/
+dist/
+build/
+.git/
+*.min.js
+
+# Reportes generados por herramientas de seguridad y carga
+semgrep-report.json
+semgrep-resumen.md
+k6-summary.json
+**/k6-summary.json

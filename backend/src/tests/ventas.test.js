@@ -48,3 +48,23 @@ test('GET /api/ventas - Debe retornar todas las ventas si no se envían filtros 
 
   assert.strictEqual(resultado.length, 2);
 });
+
+const { validarNit, validarPassword } = require('../utils/validators');
+
+test('Validación NIT/RUT - Acepta vacío, cédula y NIT con dígito de verificación, y rechaza letras o formatos inválidos', () => {
+  assert.strictEqual(validarNit('').valid, true);
+  assert.strictEqual(validarNit('900123456-7').valid, true);
+  assert.strictEqual(validarNit('1020304050').valid, true);
+  assert.strictEqual(validarNit('12345').valid, false);
+  assert.strictEqual(validarNit('900123456-78').valid, false);
+  assert.strictEqual(validarNit('ABC123456').valid, false);
+});
+
+test('Política de contraseñas - Exige 8-64 caracteres, mayúscula, minúscula, número y símbolo', () => {
+  assert.strictEqual(validarPassword('Bizly2026!').valid, true);
+  assert.strictEqual(validarPassword('Ab1!').valid, false);
+  assert.strictEqual(validarPassword('bizly2026!').valid, false);
+  assert.strictEqual(validarPassword('BIZLY2026!').valid, false);
+  assert.strictEqual(validarPassword('BizlyPass!').valid, false);
+  assert.strictEqual(validarPassword('Bizly2026').valid, false);
+});

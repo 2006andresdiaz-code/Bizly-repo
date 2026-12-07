@@ -1,0 +1,1509 @@
+/* src/styles_components/Dashboard.css */
+/* Paleta global (claro y oscuro) definida en src/index.css */
+
+/* 1. RESET GLOBAL: Quita márgenes y personaliza la barra de desplazamiento */
+body, html, #root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden; 
+}
+
+/* --- ESTILOS PARA UNA BARRA DE DESPLAZAMIENTO ELEGANTE Y DELGADA --- */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--bizly-border-strong);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--bizly-text-muted);
+}
+
+.admin-container {
+  display: flex;
+  height: 100vh;
+  width: 100%;
+  background-color: var(--bizly-bg-app);
+  color: var(--bizly-text-strong);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  overflow: hidden;
+  transition: background-color 0.22s ease, color 0.22s ease;
+}
+
+/* --- SIDEBAR LEGACY --- */
+.sidebar {
+  width: 260px;
+  min-width: 260px;
+  background-color: var(--bizly-primary-dark);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 0;
+  box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+  height: 100%;
+  z-index: 10;
+  box-sizing: border-box;
+}
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 20px;
+  margin-bottom: 15px;
+}
+
+.sidebar-logo {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background: white;
+  padding: 2px;
+  flex-shrink: 0;
+}
+
+.sidebar-brand h2 {
+  margin: 0;
+  font-size: 18px;
+  color: white;
+}
+
+.sidebar-brand p {
+  margin: 0;
+  font-size: 12px;
+  color: var(--bizly-accent-green);
+}
+
+.sidebar-badge {
+  margin: 0 20px 25px;
+  background-color: var(--bizly-accent-green-soft);
+  color: var(--bizly-accent-green);
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  text-align: center;
+  border: 1px solid var(--bizly-accent-green);
+}
+
+.sidebar-nav {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.nav-item {
+  padding: 12px 25px;
+  color: var(--bizly-text-on-dark-muted);
+  text-decoration: none;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  border-left: 4px solid transparent;
+}
+
+.nav-item:hover {
+  background-color: rgba(255,255,255,0.05);
+  color: white;
+}
+
+.nav-item.active {
+  background-color: rgba(255,255,255,0.1);
+  color: white;
+  border-left-color: var(--bizly-accent-green); 
+  font-weight: 600;
+}
+
+.sidebar-footer {
+  padding: 20px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.user-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  overflow: hidden;
+}
+
+.avatar {
+  background-color: var(--bizly-accent-blue); 
+  color: white;
+  width: 35px;
+  height: 35px;
+  min-width: 35px;
+  min-height: 35px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+.user-info {
+  overflow: hidden;
+}
+
+.user-info .name {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.user-info .role {
+  font-size: 11px;
+  color: var(--bizly-text-on-dark-muted);
+}
+
+/* --- CONTENIDO PRINCIPAL --- */
+.main-content {
+  flex: 1;
+  padding: 30px 40px;
+  height: 100%; 
+  overflow-y: auto; 
+  box-sizing: border-box;
+  background-color: var(--bizly-bg-app);
+  color: var(--bizly-text-strong);
+}
+
+.top-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.breadcrumbs {
+  font-size: 12px;
+  color: var(--bizly-text-muted);
+  margin-bottom: 5px;
+}
+
+.top-header h1 {
+  margin: 0;
+  font-size: 24px;
+  color: var(--bizly-text-strong);
+}
+
+.subtitle {
+  margin: 5px 0 0;
+  color: var(--bizly-text-muted);
+  font-size: 14px;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.header-user {
+  text-align: right;
+  font-size: 13px;
+}
+
+.header-user strong {
+  display: block;
+  color: var(--bizly-text-strong);
+}
+
+.header-user span {
+  color: var(--bizly-text-muted);
+  text-transform: capitalize;
+}
+
+/* --- TARJETAS COMPARTIDAS (USADAS POR OTROS MÓDULOS) --- */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+  margin-bottom: 30px;
+}
+
+.metric-card {
+  background-color: var(--bizly-surface);
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  box-shadow: var(--bizly-shadow-sm);
+  border: 1px solid var(--bizly-border);
+  transition: transform 0.2s ease;
+  cursor: pointer;
+}
+
+.metric-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--bizly-shadow-md);
+}
+
+.metric-icon {
+  font-size: 28px;
+  width: 60px;
+  height: 60px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.metric-icon-blue { background-color: var(--bizly-link-blue-soft); }
+.metric-icon-green { background-color: var(--bizly-success-soft); }
+.metric-icon-red { background-color: var(--bizly-danger-soft); }
+
+.metric-info h3 {
+  margin: 0;
+  font-size: 14px;
+  color: var(--bizly-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.metric-value {
+  margin: 5px 0;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--bizly-text-strong);
+}
+
+.metric-trend {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.metric-trend.positive { color: var(--bizly-success); }
+.metric-trend.negative { color: var(--bizly-danger); }
+.metric-trend.neutral { color: var(--bizly-text-muted); }
+
+/* --- PANELES Y TABLAS COMPARTIDAS --- */
+.panel {
+  background: var(--bizly-surface);
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: var(--bizly-shadow-sm);
+  border: 1px solid var(--bizly-border);
+}
+
+.panel h3 {
+  margin: 0 0 20px;
+  font-size: 16px;
+  color: var(--bizly-text-heading);
+  letter-spacing: 0;
+}
+
+.sales-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.sales-table th {
+  padding: 10px;
+  border-bottom: 1px solid var(--bizly-border);
+  color: var(--bizly-text-muted);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.sales-table th.align-right {
+  text-align: right;
+}
+
+.sales-table tr {
+  border-bottom: 1px solid var(--bizly-bg-subtle);
+}
+
+.sales-table td {
+  padding: 12px;
+  color: var(--bizly-text-body);
+}
+
+.sales-table .cell-center {
+  text-align: center;
+  color: var(--bizly-text-muted);
+  padding: 15px;
+}
+
+.cell-link {
+  color: var(--bizly-link-blue);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.cell-link:hover {
+  text-decoration: underline;
+}
+
+.cell-method {
+  color: var(--bizly-text-body);
+  text-transform: capitalize;
+}
+
+.cell-total {
+  color: var(--bizly-text-strong);
+  font-weight: 600;
+  text-align: right;
+}
+
+/* --- BOTÓN SALIR --- */
+.logout-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: fit-content;
+  padding: 6px 20px;
+  margin: 10px auto 0 auto;
+  background-color: transparent;
+  color: #ef4444;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  font-size: 0.9em;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.logout-btn:hover {
+  background-color: #ef4444;
+  color: #fff;
+  border-color: #ef4444;
+}
+
+.logout-btn:active {
+  transform: translateY(1px);
+}
+
+/* ==========================================================================
+   CENTRO DE COMANDO DE BIZLY (Prefijo exclusivo .bizly-cmd-)
+   ========================================================================== */
+
+@keyframes bizly-cmd-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bizly-cmd-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(129, 199, 132, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 7px rgba(129, 199, 132, 0);
+  }
+}
+
+@keyframes bizly-cmd-bar-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.bizly-cmd-root {
+  width: 100%;
+  max-width: 1420px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+.bizly-cmd-reveal {
+  animation: bizly-cmd-fade-up 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.bizly-cmd-delay-1 { animation-delay: 0.04s; }
+.bizly-cmd-delay-2 { animation-delay: 0.10s; }
+.bizly-cmd-delay-3 { animation-delay: 0.16s; }
+.bizly-cmd-delay-4 { animation-delay: 0.22s; }
+
+/* --- 1. CABECERA EDITORIAL + PULSO EN VIVO + ACCIONES RÁPIDAS --- */
+.bizly-cmd-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--bizly-border);
+  flex-wrap: wrap;
+}
+
+.bizly-cmd-editorial {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.bizly-cmd-status-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.bizly-cmd-pulse-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background-color: var(--bizly-success-soft);
+  border: 1px solid rgba(129, 199, 132, 0.5);
+  color: var(--bizly-success);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.bizly-cmd-pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--bizly-accent-green);
+  animation: bizly-cmd-pulse 2.2s infinite;
+}
+
+.bizly-cmd-date {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--bizly-text-muted);
+  text-transform: capitalize;
+}
+
+.bizly-cmd-title {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.bizly-cmd-company-tag {
+  color: var(--bizly-link-blue);
+}
+
+.bizly-cmd-subline {
+  margin: 0;
+  font-size: 13px;
+  color: var(--bizly-text-muted);
+}
+
+/* Barra de Acciones Rápidas en 1 clic */
+.bizly-cmd-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.bizly-cmd-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid var(--bizly-border);
+  background-color: var(--bizly-surface);
+  color: var(--bizly-text-heading);
+  transition:
+    transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    box-shadow 0.18s ease;
+  white-space: nowrap;
+}
+
+.bizly-cmd-action-btn svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.bizly-cmd-action-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--bizly-accent-blue);
+  box-shadow: 0 6px 16px rgba(26, 26, 46, 0.08);
+}
+
+.bizly-cmd-action-primary {
+  background-color: var(--bizly-primary-dark);
+  border-color: var(--bizly-primary-dark);
+  color: var(--bizly-text-on-dark);
+}
+
+.bizly-cmd-action-primary svg {
+  color: var(--bizly-accent-green);
+}
+
+.bizly-cmd-action-primary:hover {
+  background-color: var(--bizly-primary-dark-soft);
+  border-color: var(--bizly-accent-green);
+  box-shadow: 0 8px 20px rgba(26, 26, 46, 0.2);
+}
+
+.bizly-cmd-action-danger:hover {
+  border-color: var(--bizly-danger-border);
+  background-color: var(--bizly-danger-soft);
+  color: var(--bizly-danger);
+}
+
+/* --- 2. SPLIT WORKSPACE ASIMÉTRICO (65% / 35% EN DESKTOP) --- */
+.bizly-cmd-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.bizly-cmd-workspace-single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.bizly-cmd-zone-left,
+.bizly-cmd-zone-right {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  min-width: 0;
+}
+
+/* --- ZONA IZQUIERDA A: BLOQUE PROTAGONISTA "RESUMEN DEL DÍA" --- */
+.bizly-cmd-spotlight {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  padding: 28px 30px;
+  background: linear-gradient(135deg, var(--bizly-primary-dark) 0%, var(--bizly-primary-dark-soft) 100%);
+  color: var(--bizly-text-on-dark);
+  box-shadow: 0 14px 32px rgba(26, 26, 46, 0.16);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.bizly-cmd-spotlight::before {
+  content: '';
+  position: absolute;
+  top: -110px;
+  right: -70px;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(129, 199, 132, 0.16) 0%, rgba(129, 199, 132, 0) 70%);
+  pointer-events: none;
+}
+
+.bizly-cmd-spotlight-top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.bizly-cmd-kicker {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--bizly-accent-green);
+}
+
+.bizly-cmd-scope-switch {
+  display: inline-flex;
+  background-color: rgba(255, 255, 255, 0.08);
+  padding: 3px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.bizly-cmd-scope-btn {
+  border: none;
+  background: transparent;
+  color: var(--bizly-text-on-dark-muted);
+  padding: 5px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.bizly-cmd-scope-btn-active {
+  background-color: var(--bizly-accent-green);
+  color: var(--bizly-primary-dark);
+  font-weight: 700;
+}
+
+.bizly-cmd-hero-figure-row {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.bizly-cmd-big-amount {
+  margin: 0;
+  font-size: clamp(32px, 4vw, 46px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  color: var(--bizly-text-on-dark);
+  font-variant-numeric: tabular-nums;
+}
+
+.bizly-cmd-big-caption {
+  display: block;
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--bizly-text-on-dark-muted);
+}
+
+/* Métricas editoriales en línea (sin cajas cuadradas repetitivas) */
+.bizly-cmd-inline-stats {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+
+.bizly-cmd-inline-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-left: 16px;
+  border-left: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.bizly-cmd-inline-stat:first-child {
+  padding-left: 0;
+  border-left: none;
+}
+
+.bizly-cmd-inline-label {
+  font-size: 11px;
+  color: var(--bizly-text-on-dark-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.bizly-cmd-inline-val {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--bizly-text-on-dark);
+  font-variant-numeric: tabular-nums;
+}
+
+.bizly-cmd-inline-val-danger {
+  color: var(--bizly-danger-border);
+}
+
+/* Barra Segmentada Horizontal: Ventas Netas vs. Devoluciones */
+.bizly-cmd-ratio-box {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.bizly-cmd-ratio-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  flex-wrap: wrap;
+}
+
+.bizly-cmd-ratio-title {
+  font-weight: 600;
+  color: var(--bizly-text-on-dark-muted);
+}
+
+.bizly-cmd-ratio-legend {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.bizly-cmd-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  color: var(--bizly-text-on-dark);
+}
+
+.bizly-cmd-legend-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.bizly-cmd-legend-sales { background-color: var(--bizly-accent-green); }
+.bizly-cmd-legend-returns { background-color: var(--bizly-danger-light); }
+
+.bizly-cmd-segmented-bar {
+  width: 100%;
+  height: 12px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  display: flex;
+  gap: 3px;
+}
+
+.bizly-cmd-seg-sales {
+  height: 100%;
+  background: linear-gradient(90deg, var(--bizly-accent-green) 0%, var(--bizly-accent-blue) 100%);
+  border-radius: 999px;
+  transform-origin: left center;
+  animation: bizly-cmd-bar-grow 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition: width 0.45s ease;
+}
+
+.bizly-cmd-seg-returns {
+  height: 100%;
+  background-color: var(--bizly-danger-light);
+  border-radius: 999px;
+  transform-origin: left center;
+  animation: bizly-cmd-bar-grow 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition: width 0.45s ease;
+}
+
+/* --- ZONA IZQUIERDA B: MÓDULO INTERACTIVO CON PESTAÑAS --- */
+.bizly-cmd-panel {
+  background-color: var(--bizly-surface);
+  border: 1px solid var(--bizly-border);
+  border-radius: 20px;
+  padding: 24px 26px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+}
+
+.bizly-cmd-panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.bizly-cmd-tabs {
+  display: inline-flex;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 12px;
+  background-color: var(--bizly-bg-subtle);
+}
+
+.bizly-cmd-tab {
+  border: none;
+  background: transparent;
+  color: var(--bizly-text-muted);
+  padding: 8px 14px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.bizly-cmd-tab:hover {
+  color: var(--text-primary);
+}
+
+.bizly-cmd-tab-active {
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--bizly-shadow-sm);
+}
+
+.bizly-cmd-tab-badge {
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  background-color: var(--bizly-danger-soft);
+  color: var(--bizly-danger);
+}
+
+.bizly-cmd-ghost-link {
+  background: transparent;
+  border: none;
+  color: var(--bizly-link-blue);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 6px;
+  transition: background-color 0.16s ease;
+}
+
+.bizly-cmd-ghost-link:hover {
+  background-color: var(--bizly-link-blue-soft);
+}
+
+.bizly-cmd-tab-body {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  animation: bizly-cmd-fade-up 0.3s ease both;
+}
+
+.bizly-cmd-prop-row {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.bizly-cmd-prop-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.bizly-cmd-prop-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.bizly-cmd-prop-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--bizly-text-heading);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bizly-cmd-prop-tag {
+  flex-shrink: 0;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: capitalize;
+  background-color: var(--bizly-bg-subtle);
+  color: var(--bizly-text-muted);
+}
+
+.bizly-cmd-prop-tag-service {
+  background-color: var(--bizly-link-blue-soft);
+  color: var(--bizly-link-blue);
+}
+
+.bizly-cmd-prop-right {
+  flex-shrink: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--bizly-text-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+.bizly-cmd-prop-right-danger {
+  color: var(--bizly-danger);
+}
+
+.bizly-cmd-prop-track {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background-color: var(--bizly-bg-subtle);
+  overflow: hidden;
+}
+
+.bizly-cmd-prop-fill {
+  height: 100%;
+  border-radius: 999px;
+  transform-origin: left center;
+  animation: bizly-cmd-bar-grow 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.bizly-cmd-fill-brand {
+  background: linear-gradient(90deg, var(--bizly-primary-dark) 0%, var(--bizly-link-blue) 100%);
+}
+
+.bizly-cmd-fill-green {
+  background: linear-gradient(90deg, var(--bizly-success) 0%, var(--bizly-accent-green) 100%);
+}
+
+.bizly-cmd-fill-danger {
+  background: linear-gradient(90deg, var(--bizly-danger) 0%, var(--bizly-danger-light) 100%);
+}
+
+.bizly-cmd-empty {
+  padding: 24px 16px;
+  border-radius: 14px;
+  background-color: var(--bizly-bg-app);
+  color: var(--bizly-text-muted);
+  font-size: 13px;
+  text-align: center;
+}
+
+.bizly-cmd-empty-ok {
+  background-color: var(--bizly-success-soft);
+  color: var(--bizly-success);
+  font-weight: 600;
+}
+
+/* --- ZONA DERECHA A: TIMELINE DE ACTIVIDAD RECIENTE --- */
+.bizly-cmd-panel-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--bizly-text-heading);
+}
+
+.bizly-cmd-timeline {
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.bizly-cmd-timeline::before {
+  content: '';
+  position: absolute;
+  top: 14px;
+  bottom: 14px;
+  left: 15px;
+  width: 2px;
+  background-color: var(--bizly-border);
+}
+
+.bizly-cmd-tl-item {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  cursor: pointer;
+  padding: 6px 8px 6px 0;
+  border-radius: 12px;
+  transition: background-color 0.16s ease;
+}
+
+.bizly-cmd-tl-item:hover {
+  background-color: var(--bizly-bg-app);
+}
+
+.bizly-cmd-tl-dot {
+  position: relative;
+  z-index: 1;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 2px solid var(--bizly-surface);
+}
+
+.bizly-cmd-tl-dot svg {
+  width: 15px;
+  height: 15px;
+}
+
+.bizly-cmd-tl-venta {
+  background-color: var(--bizly-success-soft);
+  color: var(--bizly-success);
+}
+
+.bizly-cmd-tl-devolucion {
+  background-color: var(--bizly-danger-soft);
+  color: var(--bizly-danger);
+}
+
+.bizly-cmd-tl-auditoria {
+  background-color: var(--bizly-link-blue-soft);
+  color: var(--bizly-link-blue);
+}
+
+.bizly-cmd-tl-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.bizly-cmd-tl-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.bizly-cmd-tl-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--bizly-text-heading);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bizly-cmd-tl-time {
+  flex-shrink: 0;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--bizly-text-muted);
+}
+
+.bizly-cmd-tl-desc {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--bizly-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* --- ZONA DERECHA B: SALUD DEL INVENTARIO (ANILLO SVG/CSS PURO) --- */
+.bizly-cmd-health-card {
+  background-color: var(--bizly-surface);
+  border: 1px solid var(--bizly-border);
+  border-radius: 20px;
+  padding: 22px 24px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.bizly-cmd-health-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--bizly-accent-green);
+  box-shadow: 0 10px 22px rgba(26, 26, 46, 0.06);
+}
+
+.bizly-cmd-ring-wrap {
+  position: relative;
+  width: 92px;
+  height: 92px;
+  flex-shrink: 0;
+}
+
+.bizly-cmd-ring-svg {
+  width: 92px;
+  height: 92px;
+  transform: rotate(-90deg);
+}
+
+.bizly-cmd-ring-bg {
+  fill: none;
+  stroke: var(--bizly-bg-subtle);
+  stroke-width: 9;
+}
+
+.bizly-cmd-ring-progress {
+  fill: none;
+  stroke: var(--bizly-accent-green);
+  stroke-width: 9;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bizly-cmd-ring-progress-warn {
+  stroke: var(--bizly-danger-light);
+}
+
+.bizly-cmd-ring-label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.1;
+}
+
+.bizly-cmd-ring-pct {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--bizly-text-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+.bizly-cmd-ring-sub {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--bizly-text-muted);
+}
+
+.bizly-cmd-health-details {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bizly-cmd-health-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--bizly-text-heading);
+}
+
+.bizly-cmd-health-metrics {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.bizly-cmd-health-line {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--bizly-text-muted);
+}
+
+.bizly-cmd-health-line strong {
+  color: var(--bizly-text-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+.bizly-cmd-health-line strong.bizly-cmd-text-danger {
+  color: var(--bizly-danger);
+}
+
+/* --- WIDGET: META DE VENTAS DIARIA / MENSUAL --- */
+.bizly-cmd-goal-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  padding: 22px 24px;
+  box-shadow: var(--bizly-shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.bizly-cmd-goal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.bizly-cmd-goal-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.bizly-cmd-goal-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.bizly-cmd-goal-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.bizly-cmd-goal-period {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.bizly-cmd-goal-badge-done {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  background-color: var(--bizly-success-soft);
+  border: 1px solid var(--accent-color-border);
+  color: var(--bizly-success);
+}
+
+.bizly-cmd-goal-sub {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+
+.bizly-cmd-goal-edit-btn {
+  appearance: none;
+  padding: 7px 12px;
+  border-radius: 9px;
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-subtle);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.bizly-cmd-goal-edit-btn:hover {
+  border-color: var(--accent-color);
+  background-color: var(--bg-surface);
+}
+
+.bizly-cmd-goal-metrics {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.bizly-cmd-goal-amount {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+
+.bizly-cmd-goal-amount span {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-left: 4px;
+}
+
+.bizly-cmd-goal-pct {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--accent-color);
+}
+
+.bizly-cmd-goal-track {
+  width: 100%;
+  height: 12px;
+  border-radius: 999px;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  overflow: hidden;
+}
+
+.bizly-cmd-goal-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--bizly-petrol) 0%, var(--accent-color) 100%);
+  transition: width 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+}
+
+.bizly-cmd-goal-fill-done {
+  background: linear-gradient(90deg, var(--accent-color) 0%, #22c55e 100%);
+  box-shadow: 0 0 12px var(--accent-color-glow);
+}
+
+.bizly-cmd-goal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  flex-wrap: wrap;
+}
+
+.bizly-cmd-goal-footer strong {
+  color: var(--text-primary);
+}
+
+.bizly-cmd-goal-editor {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 14px;
+  border-radius: 12px;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+}
+
+.bizly-cmd-goal-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 1;
+  min-width: 150px;
+}
+
+.bizly-cmd-goal-field label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.bizly-cmd-goal-field input,
+.bizly-cmd-goal-field select {
+  padding: 9px 11px;
+  border-radius: 9px;
+  border: 1px solid var(--border-strong);
+  background-color: var(--input-bg);
+  color: var(--text-primary);
+  font-size: 13.5px;
+  font-family: inherit;
+  outline: none;
+}
+
+.bizly-cmd-goal-field input:focus,
+.bizly-cmd-goal-field select:focus {
+  border-color: var(--accent-color);
+}
+
+.bizly-cmd-goal-editor-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.bizly-cmd-goal-save {
+  appearance: none;
+  padding: 9px 16px;
+  border-radius: 9px;
+  border: none;
+  background-color: var(--accent-color);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.bizly-cmd-goal-error {
+  width: 100%;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--bizly-danger);
+}
+
+/* --- RESPONSIVE (< 900px) --- */
+@media (max-width: 900px) {
+  .bizly-cmd-workspace {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .bizly-cmd-header {
+    align-items: flex-start;
+  }
+
+  .bizly-cmd-actions {
+    width: 100%;
+  }
+
+  .bizly-cmd-action-btn {
+    flex: 1;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 600px) {
+  .bizly-cmd-title {
+    font-size: 22px;
+  }
+
+  .bizly-cmd-spotlight,
+  .bizly-cmd-panel,
+  .bizly-cmd-goal-card,
+  .bizly-cmd-health-card {
+    padding: 20px 18px;
+    border-radius: 18px;
+  }
+
+  .bizly-cmd-inline-stats {
+    gap: 14px;
+  }
+
+  .bizly-cmd-inline-stat {
+    padding-left: 12px;
+  }
+
+  .bizly-cmd-health-card {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .bizly-cmd-health-details {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bizly-cmd-reveal,
+  .bizly-cmd-pulse-dot,
+  .bizly-cmd-seg-sales,
+  .bizly-cmd-seg-returns,
+  .bizly-cmd-prop-fill,
+  .bizly-cmd-tab-body {
+    animation: none;
+  }
+
+  .bizly-cmd-ring-progress,
+  .bizly-cmd-goal-fill {
+    transition: none;
+  }
+}

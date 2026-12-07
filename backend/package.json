@@ -10,7 +10,11 @@
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
     "db:push": "drizzle-kit push",
-    "db:studio": "drizzle-kit studio"
+    "db:sync": "drizzle-kit push",
+    "db:studio": "drizzle-kit studio",
+    "security:scan": "semgrep scan --config p/owasp-top-ten --config p/javascript --config p/nodejs --config p/react --config p/security-audit --json -o ../semgrep-report.json ../backend/src ../frontend/src && node scripts/parse-semgrep.js",
+    "security:parse": "node scripts/parse-semgrep.js",
+    "test:load": "k6 run tests/k6/load-test.js"
   },
   "keywords": [],
   "author": "",

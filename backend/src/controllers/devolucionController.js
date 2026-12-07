@@ -1,7 +1,7 @@
 // src/controllers/devolucionController.js
 const { db } = require('../db');
-const { devoluciones, ventas, clientes, productos, detalleVentas, movimientosInventario } = require('../db/schema');
-const { eq, or, desc, sql } = require('drizzle-orm');
+const { devoluciones, ventas, clientes, productos, usuarios, detalleVentas, movimientosInventario } = require('../db/schema');
+const { eq, and, or, desc, sql } = require('drizzle-orm');
 
 // Obtener todas las devoluciones registradas
 exports.obtenerDevoluciones = async (req, res) => {
@@ -32,11 +32,157 @@ exports.obtenerDevoluciones = async (req, res) => {
   }
 };
 
+// Informe completo de devoluciones con filtros y resumen agregado
+exports.obtenerInformeDevoluciones = async (req, res) => {
+  try {
+    const { fechaInicio, fechaFin, motivo } = req.query;
+    const usuarioAuth = req.usuario;
+
+    const condiciones = [];
+
+    // Filtro multitenant / aislamiento por usuario autenticado:
+    // Los vendedores solo consultan sus propias devoluciones/ventas; el admin consulta su operación
+    if (usuarioAuth && String(usuarioAuth.rol) !== '1') {
+      condiciones.push(
+        or(
+          eq(devoluciones.idUsuario, Number(usuarioAuth.id)),
+          eq(ventas.idVendedor, Number(usuarioAuth.id))
+        )
+      );
+    }
+
+    if (fechaInicio && /^\d{4}-\d{2}-\d{2}$/.test(String(fechaInicio).trim())) {
+      const inicioLimpio = String(fechaInicio).trim();
+      condiciones.push(sql`DATE(${devoluciones.createdAt}) >= ${inicioLimpio}`);
+    }
+
+    if (fechaFin && /^\d{4}-\d{2}-\d{2}$/.test(String(fechaFin).trim())) {
+      const finLimpio = String(fechaFin).trim();
+      condiciones.push(sql`DATE(${devoluciones.createdAt}) <= ${finLimpio}`);
+    }
+
+    if (motivo && String(motivo).trim() !== '') {
+      const patron = `%${String(motivo).trim().toLowerCase()}%`;
+      condiciones.push(sql`LOWER(${devoluciones.motivo}) LIKE ${patron}`);
+    }
+
+    const baseQuery = db
+      .select({
+        id: devoluciones.id,
+        fecha: devoluciones.createdAt,
+        id_venta: devoluciones.idVenta,
+        numero_factura: ventas.numeroFactura,
+        cliente_nombre: clientes.nombre,
+        cliente_apellido: clientes.apellido,
+        id_producto: devoluciones.idProducto,
+        producto_nombre: productos.nombre,
+        tipo_item: productos.tipoItem,
+        cantidad: devoluciones.cantidad,
+        motivo: devoluciones.motivo,
+        estado: devoluciones.estado,
+        monto_reembolsado: devoluciones.montoReembolsado,
+        usuario_nombre: usuarios.nombre,
+        usuario_apellido: usuarios.apellido,
+      })
+      .from(devoluciones)
+      .leftJoin(ventas, eq(devoluciones.idVenta, ventas.id))
+      .leftJoin(clientes, eq(ventas.idCliente, clientes.id))
+      .leftJoin(productos, eq(devoluciones.idProducto, productos.id))
+      .leftJoin(usuarios, eq(devoluciones.idUsuario, usuarios.id));
+
+    const rows = await (condiciones.length > 0 ? baseQuery.where(and(...condiciones)) : baseQuery)
+      .orderBy(desc(devoluciones.createdAt), desc(devoluciones.id));
+
+    // Construir detalle normalizado y métricas agregadas del resumen
+    let montoTotalDevuelto = 0;
+    let unidadesDevueltas = 0;
+    const conteoPorProducto = new Map();
+
+    const detalle = rows.map((row) => {
+      const valor = Number(row.monto_reembolsado || 0);
+      const cantidad = Number(row.cantidad || 0);
+      montoTotalDevuelto += valor;
+      unidadesDevueltas += cantidad;
+
+      const nombreProd = row.producto_nombre || `Ítem #${row.id_producto}`;
+      const prodKey = String(row.id_producto || nombreProd);
+      const acumulado = conteoPorProducto.get(prodKey) || {
+        id_producto: row.id_producto,
+        nombre: nombreProd,
+        tipo_item: row.tipo_item || 'producto',
+        unidades: 0,
+        devoluciones: 0,
+        monto_total: 0,
+      };
+      acumulado.unidades += cantidad;
+      acumulado.devoluciones += 1;
+      acumulado.monto_total += valor;
+      conteoPorProducto.set(prodKey, acumulado);
+
+      const nombreCliente = row.cliente_nombre
+        ? `${row.cliente_nombre} ${row.cliente_apellido || ''}`.trim()
+        : 'Consumidor Final';
+
+      const responsable = row.usuario_nombre
+        ? `${row.usuario_nombre} ${row.usuario_apellido || ''}`.trim()
+        : 'Sistema';
+
+      return {
+        id: row.id,
+        fecha: row.fecha,
+        id_venta: row.id_venta,
+        numero_factura: row.numero_factura || `FAC-${String(row.id_venta || 0).padStart(5, '0')}`,
+        cliente: nombreCliente,
+        id_producto: row.id_producto,
+        producto: nombreProd,
+        tipo_item: row.tipo_item || 'producto',
+        cantidad,
+        motivo: row.motivo || 'Sin motivo',
+        estado: row.estado || 'aprobada',
+        valor,
+        responsable,
+      };
+    });
+
+    let productoMasDevuelto = null;
+    for (const item of conteoPorProducto.values()) {
+      if (
+        !productoMasDevuelto ||
+        item.unidades > productoMasDevuelto.unidades ||
+        (item.unidades === productoMasDevuelto.unidades && item.monto_total > productoMasDevuelto.monto_total)
+      ) {
+        productoMasDevuelto = item;
+      }
+    }
+
+    res.status(200).json({
+      filtros: {
+        fechaInicio: fechaInicio || null,
+        fechaFin: fechaFin || null,
+        motivo: motivo || null,
+      },
+      resumen: {
+        total_devoluciones: detalle.length,
+        monto_total_devuelto: montoTotalDevuelto,
+        unidades_devueltas: unidadesDevueltas,
+        producto_mas_devuelto: productoMasDevuelto,
+      },
+      detalle,
+    });
+  } catch (error) {
+    console.error('Error al generar informe de devoluciones:', error);
+    res.status(500).json({
+      error: 'Error interno al generar el informe de devoluciones',
+      detalle: error.message,
+    });
+  }
+};
+
 // Procesar una nueva devolución (Transacción en Drizzle)
 exports.crearDevolucion = async (req, res) => {
   try {
     const { id_venta, id_producto, id_usuario, cantidad, motivo, monto_reembolso, dar_de_baja } = req.body;
-    const usuarioResponsable = id_usuario || 1;
+    const usuarioResponsable = req.usuario?.id || id_usuario || 1;
 
     const resultado = await db.transaction(async (tx) => {
       // 1. Buscamos el ID real de la venta

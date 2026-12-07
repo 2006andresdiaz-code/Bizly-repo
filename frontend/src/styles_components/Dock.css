@@ -1,0 +1,268 @@
+/* src/styles_components/Dock.css */
+
+/* Contenedor de vistas privadas (en móvil reserva espacio inferior para el Dock) */
+.bizly-dock-view-container {
+  height: 100%;
+  min-height: 100vh;
+}
+
+/* Contenedor flotante del Dock: OCULTO en escritorio (> 768px) */
+.bizly-dock-container {
+  display: none;
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  max-width: calc(100vw - 24px);
+  pointer-events: none;
+  font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Píldora glassmorphism con paleta oficial de Bizly (Modo Claro y Oscuro) */
+.bizly-dock-bar {
+  pointer-events: auto;
+  display: flex;
+  align-items: flex-end;
+  padding: 10px 14px 12px;
+  border-radius: 26px;
+  background: var(--bizly-glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--bizly-border);
+  box-shadow: var(--bizly-shadow-md);
+  overflow: visible;
+}
+
+.bizly-dock-theme-btn {
+  cursor: pointer;
+}
+
+.bizly-dock-list {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Ítem individual del Dock */
+.bizly-dock-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  flex-shrink: 0;
+}
+
+/* Botón / enlace del ícono */
+.bizly-dock-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 15px;
+  color: var(--bizly-text-heading);
+  background: var(--bizly-bg-subtle);
+  text-decoration: none;
+  border: 1px solid var(--bizly-border);
+  box-shadow: 0 2px 6px rgba(26, 26, 46, 0.06);
+  transform-origin: center bottom;
+  transition:
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+  will-change: transform;
+}
+
+.bizly-dock-link:focus-visible {
+  outline: 2px solid var(--bizly-link-blue);
+  outline-offset: 2px;
+}
+
+/* SVG dentro del botón */
+.bizly-dock-icon {
+  width: 22px;
+  height: 22px;
+  display: block;
+  flex-shrink: 0;
+}
+
+/* Efecto hover interactivo */
+.bizly-dock-item-hovered .bizly-dock-link,
+.bizly-dock-link:hover {
+  transform: scale(1.25) translateY(-6px);
+  background: var(--bizly-surface);
+  color: var(--bizly-primary-dark);
+  border-color: var(--bizly-accent-green);
+  box-shadow:
+    0 10px 20px rgba(26, 26, 46, 0.14),
+    0 2px 6px rgba(26, 26, 46, 0.08);
+  z-index: 3;
+}
+
+.bizly-dock-item-neighbor .bizly-dock-link {
+  transform: scale(1.12) translateY(-3px);
+  background: var(--bizly-surface);
+  z-index: 2;
+}
+
+.bizly-dock-item-neighbor-far .bizly-dock-link {
+  transform: scale(1.04) translateY(-1px);
+  z-index: 1;
+}
+
+/* Estado activo para la ruta actual */
+.bizly-dock-item-active .bizly-dock-link {
+  background: var(--bizly-primary-dark);
+  color: var(--bizly-accent-green);
+  border-color: var(--bizly-primary-dark);
+  box-shadow: 0 6px 14px rgba(26, 26, 46, 0.22);
+}
+
+/* Punto indicador debajo del ícono activo */
+.bizly-dock-indicator {
+  position: absolute;
+  bottom: -7px;
+  left: 50%;
+  transform: translateX(-50%) scale(0);
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: var(--bizly-accent-green);
+  opacity: 0;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+  pointer-events: none;
+}
+
+.bizly-dock-item-active .bizly-dock-indicator {
+  transform: translateX(-50%) scale(1);
+  opacity: 1;
+}
+
+/* Tooltip superior oscuro */
+.bizly-dock-tooltip {
+  position: absolute;
+  bottom: calc(100% + 14px);
+  left: 50%;
+  transform: translateX(-50%) translateY(6px) scale(0.92);
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: var(--bizly-primary-dark);
+  color: var(--bizly-text-on-dark);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  box-shadow: 0 6px 16px rgba(26, 26, 46, 0.24);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 0.16s ease,
+    transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0.16s ease;
+  z-index: 10;
+}
+
+.bizly-dock-tooltip::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 5px 5px 0 5px;
+  border-style: solid;
+  border-color: var(--bizly-primary-dark) transparent transparent transparent;
+}
+
+.bizly-dock-item-hovered .bizly-dock-tooltip,
+.bizly-dock-item:focus-within .bizly-dock-tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0) scale(1);
+}
+
+/* Badge de notificación en esquina superior derecha */
+.bizly-dock-badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background-color: var(--bizly-danger-light);
+  color: var(--bizly-text-on-dark);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 18px;
+  text-align: center;
+  box-shadow:
+    0 2px 6px rgba(239, 68, 68, 0.45),
+    0 0 0 2px var(--bizly-surface);
+  pointer-events: none;
+  z-index: 4;
+}
+
+/* --- MÓVIL Y TABLET (<= 768px): MUESTRA EL DOCK FLOTANTE Y AGREGA PADDING INFERIOR --- */
+@media (max-width: 768px) {
+  .bizly-dock-view-container .main-content {
+    padding-bottom: 108px;
+  }
+
+  .bizly-dock-container {
+    display: flex;
+    justify-content: center;
+    bottom: 12px;
+    width: calc(100vw - 20px);
+    max-width: calc(100vw - 20px);
+  }
+
+  .bizly-dock-bar {
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    padding: 10px 12px 14px;
+    border-radius: 22px;
+  }
+
+  .bizly-dock-list {
+    gap: 8px;
+  }
+
+  .bizly-dock-bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .bizly-dock-link {
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
+  }
+
+  .bizly-dock-icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  .bizly-dock-item-hovered .bizly-dock-link,
+  .bizly-dock-link:hover,
+  .bizly-dock-item-neighbor .bizly-dock-link,
+  .bizly-dock-item-neighbor-far .bizly-dock-link {
+    transform: none;
+  }
+
+  .bizly-dock-tooltip {
+    display: none;
+  }
+}

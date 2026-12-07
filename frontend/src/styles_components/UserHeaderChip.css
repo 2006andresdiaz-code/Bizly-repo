@@ -1,0 +1,50 @@
+/* src/styles_components/UserHeaderChip.css */
+
+.bizly-user-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 5px 12px 5px 6px;
+  border-radius: 999px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  flex-shrink: 0;
+  box-shadow: var(--bizly-shadow-sm);
+  transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.15s ease;
+}
+
+.bizly-user-chip:hover {
+  border-color: var(--accent-color);
+  background-color: var(--bg-subtle);
+  transform: translateY(-1px);
+  color: var(--text-primary);
+}
+
+.bizly-user-chip-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: var(--accent-color-soft);
+  border: 1px solid var(--accent-color-border);
+  color: var(--accent-color);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  flex-shrink: 0;
+}
+
+.bizly-user-chip-name {
+  text-transform: capitalize;
+  max-width: 170px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

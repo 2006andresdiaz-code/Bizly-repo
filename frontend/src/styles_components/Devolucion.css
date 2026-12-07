@@ -1,0 +1,323 @@
+/* src/styles_components/Devolucion.css */
+
+/* --- ESTRUCTURA PRINCIPAL --- */
+.admin-container {
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+  background-color: var(--bg-app);
+}
+
+.main-content {
+  flex: 1;
+  padding: 30px 40px;
+  box-sizing: border-box;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* --- ENCABEZADO (Mismo estilo de títulos y breadcrumbs) --- */
+.page-header {
+  margin-bottom: 25px;
+}
+
+.breadcrumbs {
+  font-size: 14px;
+  color: var(--bizly-link-blue);
+  font-weight: 600;
+  margin-bottom: 10px;
+  letter-spacing: 0.5px;
+}
+
+.page-header h1 {
+  font-size: 28px;
+  color: var(--text-primary);
+  margin: 0 0 8px 0;
+  font-weight: 700;
+}
+
+.subtitle {
+  font-size: 15px;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+/* --- LAYOUT ASIMÉTRICO DE 2 COLUMNAS (1.25fr / 0.75fr) --- */
+.bizly-dev-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.bizly-dev-aside {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+/* --- TARJETA DE FORMULARIO --- */
+.devolucion-card {
+  background-color: var(--bg-surface);
+  border-radius: 14px;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--bizly-shadow-sm);
+  padding: 28px;
+  width: 100%;
+}
+
+/* --- FORMULARIO Y CAMPOS --- */
+.devolucion-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-row {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 220px;
+}
+
+/* Etiquetas de los inputs */
+.form-group label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--bizly-text-body);
+  margin-bottom: 8px;
+}
+
+/* Asterisco de campo obligatorio */
+.form-group label span {
+  color: var(--bizly-danger);
+  margin-left: 3px;
+}
+
+/* Estilo unificado para todos los inputs y selects */
+.bizly-input {
+  padding: 12px 16px;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  font-size: 14px;
+  color: var(--text-primary);
+  background-color: var(--input-bg);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  outline: none;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.bizly-input::placeholder {
+  color: var(--text-secondary);
+}
+
+.bizly-input[readonly],
+.bizly-input-readonly {
+  background-color: var(--input-bg);
+  color: var(--text-primary);
+  cursor: not-allowed;
+  opacity: 0.88;
+}
+
+.bizly-input:disabled {
+  opacity: 0.72;
+  cursor: not-allowed;
+}
+
+/* Efecto focus en inputs */
+.bizly-input:focus {
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 3px var(--accent-color-soft);
+}
+
+/* Textarea específico */
+.textarea-motivo {
+  resize: vertical;
+  min-height: 100px;
+  font-family: inherit;
+}
+
+/* --- BOTÓN DE ENVÍO --- */
+.btn-primary-dev {
+  background-color: var(--accent-color);
+  color: #ffffff;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 9px;
+  font-weight: 700;
+  font-size: 14.5px;
+  cursor: pointer;
+  box-shadow: 0 6px 16px var(--accent-color-glow);
+  transition: filter 0.2s ease, transform 0.2s ease;
+  align-self: flex-start;
+  margin-top: 6px;
+}
+
+.btn-primary-dev:hover {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+}
+
+/* --- TARJETAS DE CONTEXTO DERECHA --- */
+.bizly-dev-side-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  padding: 20px 22px;
+  box-shadow: var(--bizly-shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.bizly-dev-side-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.bizly-dev-side-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.bizly-dev-side-link {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--accent-color);
+  text-decoration: none;
+}
+
+.bizly-dev-side-link:hover {
+  text-decoration: underline;
+}
+
+.bizly-dev-impact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.bizly-dev-impact-item {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.bizly-dev-badge {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.bizly-dev-badge-ok {
+  background-color: var(--bizly-success-soft);
+  color: var(--bizly-success);
+  border: 1px solid var(--accent-color-border);
+}
+
+.bizly-dev-badge-danger {
+  background-color: var(--bizly-danger-soft);
+  color: var(--bizly-danger);
+  border: 1px solid var(--bizly-danger-border);
+}
+
+.bizly-dev-impact-item p {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--bizly-text-body);
+  line-height: 1.45;
+}
+
+.bizly-dev-recent-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bizly-dev-recent-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+}
+
+.bizly-dev-recent-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.bizly-dev-recent-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bizly-dev-recent-meta {
+  font-size: 11.5px;
+  color: var(--text-secondary);
+}
+
+.bizly-dev-recent-amount {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--bizly-danger);
+  flex-shrink: 0;
+}
+
+.bizly-dev-recent-empty {
+  padding: 18px 14px;
+  border-radius: 10px;
+  border: 1px dashed var(--border-strong);
+  background-color: var(--bg-subtle);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.bizly-dev-recent-empty p {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+@media (max-width: 960px) {
+  .bizly-dev-grid {
+    grid-template-columns: 1fr;
+  }
+}
