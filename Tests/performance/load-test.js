@@ -20,6 +20,15 @@ export function setup() {
     email: 'sebastianagudelo072@gmail.com',
     password: 'ERMANITA',
   });
+  const productoPayload = JSON.stringify({
+  id_categoria: 1,
+  codigo: codigoUnico,
+  nombre: `Producto K6 ${sufijo}`,
+  descripcion: 'Registro generado por prueba de rendimiento k6',
+  precio_compra: 10000,
+  precio_venta: 15000,
+  stock_actual: 50,
+});
 
   const params = {
     headers: { 'Content-Type': 'application/json' },

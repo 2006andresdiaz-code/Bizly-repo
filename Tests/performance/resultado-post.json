@@ -1,0 +1,143 @@
+{
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+            "POST /clientes creado (200/201)": {
+                "name": "POST /clientes creado (200/201)",
+                "path": "::POST /clientes creado (200/201)",
+                "id": "825ccadd4f4bd196d6a77f115e91e4e9",
+                "passes": 221,
+                "fails": 0
+            },
+            "POST /productos creado (200/201)": {
+                "name": "POST /productos creado (200/201)",
+                "path": "::POST /productos creado (200/201)",
+                "id": "093276d5fbe665e9d8779379608e3049",
+                "passes": 221,
+                "fails": 0
+            }
+        }
+    },
+    "metrics": {
+        "http_req_duration{expected_response:true}": {
+            "avg": 3.0279329571106075,
+            "min": 0.5036,
+            "med": 2.6208,
+            "max": 57.8529,
+            "p(90)": 4.594720000000001,
+            "p(95)": 5.116599999999999
+        },
+        "vus": {
+            "value": 1,
+            "min": 1,
+            "max": 10
+        },
+        "vus_max": {
+            "value": 10,
+            "min": 10,
+            "max": 10
+        },
+        "http_reqs": {
+            "count": 443,
+            "rate": 10.992061652176142
+        },
+        "iterations": {
+            "count": 221,
+            "rate": 5.483624435961461
+        },
+        "http_req_blocked": {
+            "avg": 0.03150451467268623,
+            "min": 0,
+            "med": 0,
+            "max": 9.3918,
+            "p(90)": 0,
+            "p(95)": 0
+        },
+        "data_sent": {
+            "count": 264328,
+            "rate": 6558.7125787729465
+        },
+        "http_req_connecting": {
+            "p(90)": 0,
+            "p(95)": 0,
+            "avg": 0.0103431151241535,
+            "min": 0,
+            "med": 0,
+            "max": 1.0593
+        },
+        "http_req_sending": {
+            "avg": 0.004564334085778781,
+            "min": 0,
+            "med": 0,
+            "max": 1.5114,
+            "p(90)": 0,
+            "p(95)": 0
+        },
+        "http_req_waiting": {
+            "avg": 2.650993002257338,
+            "min": 0.5036,
+            "med": 2.2342,
+            "max": 57.483,
+            "p(90)": 4.222320000000001,
+            "p(95)": 4.7648399999999995
+        },
+        "data_received": {
+            "count": 142811,
+            "rate": 3543.5379607424993
+        },
+        "http_req_failed": {
+            "passes": 0,
+            "fails": 443,
+            "thresholds": {
+                "rate<0.01": false
+            },
+            "value": 0
+        },
+        "checks": {
+            "passes": 442,
+            "fails": 0,
+            "value": 1
+        },
+        "http_req_tls_handshaking": {
+            "avg": 0,
+            "min": 0,
+            "med": 0,
+            "max": 0,
+            "p(90)": 0,
+            "p(95)": 0
+        },
+        "http_req_receiving": {
+            "min": 0,
+            "med": 0.3777,
+            "max": 1.508,
+            "p(90)": 0.8810800000000001,
+            "p(95)": 0.9542499999999999,
+            "avg": 0.3723756207674945
+        },
+        "iteration_duration": {
+            "max": 1025.1016,
+            "p(90)": 1008.1953,
+            "p(95)": 1008.9122,
+            "avg": 1006.221061990951,
+            "min": 1003.0669,
+            "med": 1005.8788
+        },
+        "http_req_duration": {
+            "avg": 3.0279329571106075,
+            "min": 0.5036,
+            "med": 2.6208,
+            "max": 57.8529,
+            "p(90)": 4.594720000000001,
+            "p(95)": 5.116599999999999,
+            "thresholds": {
+                "p(95)<600": false
+            }
+        }
+    },
+    "setup_data": {
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NDAzLCJlbWFpbCI6InNlYmFzdGlhbmFndWRlbG8wNzJAZ21haWwuY29tIiwicm9sIjoyLCJ0aXBvX25lZ29jaW8iOiJnZW5lcmFsIiwiaWF0IjoxNzk2ODQwNjkyLCJleHAiOjE3OTY4Njk0OTJ9.u6Mz-7peiEk3F-XmCl3EjNrYP11spr_o_Rqwrx6nLuQ"
+    }
+}
