@@ -1,0 +1,150 @@
+{
+    "metrics": {
+        "data_sent": {
+            "rate": 14597.341943868245,
+            "count": 883664
+        },
+        "checks": {
+            "fails": 0,
+            "passes": 2358,
+            "value": 1
+        },
+        "http_req_sending": {
+            "avg": 0.00260517168291649,
+            "min": 0,
+            "med": 0,
+            "max": 1.7808,
+            "p(90)": 0,
+            "p(95)": 0
+        },
+        "http_req_waiting": {
+            "p(95)": 3.8125999999999993,
+            "avg": 1.92665493853328,
+            "min": 0,
+            "med": 1.7196,
+            "max": 48.1608,
+            "p(90)": 3.2683200000000006
+        },
+        "http_req_blocked": {
+            "avg": 0.009516617210682492,
+            "min": 0,
+            "med": 0,
+            "max": 10.4391,
+            "p(90)": 0,
+            "p(95)": 0
+        },
+        "vus": {
+            "value": 2,
+            "min": 1,
+            "max": 25
+        },
+        "http_req_receiving": {
+            "p(90)": 0.86648,
+            "p(95)": 0.97059,
+            "avg": 0.5209109368376427,
+            "min": 0,
+            "med": 0,
+            "max": 25.2102
+        },
+        "iteration_duration": {
+            "p(90)": 1010.17445,
+            "p(95)": 1012.2497500000001,
+            "avg": 1007.7337469465645,
+            "min": 1002.6975,
+            "med": 1007.1975,
+            "max": 1032.7319
+        },
+        "iterations": {
+            "rate": 12.984019681553669,
+            "count": 786
+        },
+        "http_reqs": {
+            "count": 2359,
+            "rate": 38.96857815367061
+        },
+        "data_received": {
+            "count": 174821256,
+            "rate": 2887891.385060983
+        },
+        "http_req_failed": {
+            "passes": 0,
+            "fails": 2359,
+            "thresholds": {
+                "rate<0.01": false
+            },
+            "value": 0
+        },
+        "http_req_duration": {
+            "p(90)": 3.75712,
+            "p(95)": 4.429779999999999,
+            "avg": 2.4501710470538396,
+            "min": 0,
+            "med": 2.1145,
+            "max": 49.1483,
+            "thresholds": {
+                "p(95)<500": false
+            }
+        },
+        "http_req_connecting": {
+            "min": 0,
+            "med": 0,
+            "max": 1.0947,
+            "p(90)": 0,
+            "p(95)": 0,
+            "avg": 0.0029329800763035186
+        },
+        "http_req_tls_handshaking": {
+            "med": 0,
+            "max": 0,
+            "p(90)": 0,
+            "p(95)": 0,
+            "avg": 0,
+            "min": 0
+        },
+        "http_req_duration{expected_response:true}": {
+            "avg": 2.4501710470538396,
+            "min": 0,
+            "med": 2.1145,
+            "max": 49.1483,
+            "p(90)": 3.75712,
+            "p(95)": 4.429779999999999
+        },
+        "vus_max": {
+            "min": 25,
+            "max": 25,
+            "value": 25
+        }
+    },
+    "setup_data": {
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NDAzLCJlbWFpbCI6InNlYmFzdGlhbmFndWRlbG8wNzJAZ21haWwuY29tIiwicm9sIjoyLCJ0aXBvX25lZ29jaW8iOiJnZW5lcmFsIiwiaWF0IjoxNzk2ODM1NTI0LCJleHAiOjE3OTY4NjQzMjR9.VoZ4oBP20lrJp55ahNA-IkLGhfal30g60QMKhiVv02s"
+    },
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+            "GET /productos responde 200": {
+                "id": "d9fc8c639f83ae7efd3100fe90e2e69c",
+                "passes": 786,
+                "fails": 0,
+                "name": "GET /productos responde 200",
+                "path": "::GET /productos responde 200"
+            },
+            "GET /ventas responde 200": {
+                "name": "GET /ventas responde 200",
+                "path": "::GET /ventas responde 200",
+                "id": "01374e9117f9a26e3943ea17462151bb",
+                "passes": 786,
+                "fails": 0
+            },
+            "GET /clientes responde 200": {
+                "name": "GET /clientes responde 200",
+                "path": "::GET /clientes responde 200",
+                "id": "9e3392c9af358513b6b91e34c86647c5",
+                "passes": 786,
+                "fails": 0
+            }
+        }
+    }
+}
